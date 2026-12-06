@@ -364,7 +364,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpProblemSolvedContent.
   ///
   /// In en, this message translates to:
-  /// **'Inspects fixed-width positional text records (banking, EDI, mainframe exports) against column widths offline, detecting length discrepancies and boundary shifts.'**
+  /// **'Checks fixed-width text records (for example bank, EDI or legacy system exports) against a list of field widths: it counts the rows whose length matches the total width and previews how the first row is split into fields.'**
   String get helpProblemSolvedContent;
 
   /// No description provided for @helpHowToUseTitle.
@@ -376,7 +376,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpHowToUseContent.
   ///
   /// In en, this message translates to:
-  /// **'Paste fixed-width records, input comma-separated field widths (e.g. 10, 5, 20), and tap Inspect records to view parsed fields and anomalies.'**
+  /// **'Paste or type the rows in Record text, one record per line. Enter Field widths as comma-separated whole numbers (for example 3,5,4) and tap Inspect records. Clear input empties both fields and removes the result.'**
   String get helpHowToUseContent;
 
   /// No description provided for @helpReadingResultsTitle.
@@ -388,7 +388,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpReadingResultsContent.
   ///
   /// In en, this message translates to:
-  /// **'Shows expected line length, total lines, compliant lines, interactive field-by-field previews, and flags rows that are too short or long.'**
+  /// **'The result shows Rows, Expected length (the sum of the widths) and Matching rows, with All rows match or Needs review. Each mismatching row is listed with its length and how many characters it is short or long (the first 20 are shown). First row preview shows each field\'s characters; text beyond the last width appears as Overflow.'**
   String get helpReadingResultsContent;
 
   /// No description provided for @helpExampleTitle.
@@ -400,7 +400,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpExampleContent.
   ///
   /// In en, this message translates to:
-  /// **'Widths: \"5, 10\" (Expected length = 15)\nRow: \"12345ABCDEFGHIJ\" -> Field 1: \"12345\", Field 2: \"ABCDEFGHIJ\" (Valid 15 chars).'**
+  /// **'Record text:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nField widths: 3,5,4\nInspection result: Needs review\nRows: 3 · Expected length: 12 · Matching rows: 2\nRow 3 · length 10 · Short by 2\nField 1: ABC\nField 2: 12345\nField 3: WXYZ'**
   String get helpExampleContent;
 
   /// No description provided for @helpLimitsTitle.
@@ -412,7 +412,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpLimitsContent.
   ///
   /// In en, this message translates to:
-  /// **'Positional column boundary inspector only. Does not validate business logic, bank clearing formats, or character encoding variations (EBCDIC).'**
+  /// **'Enter 1 to 50 widths, each from 1 to 1000, with a total of at most 10000. Record text can have up to 1000 rows and 100000 characters; a final line break is ignored. Length is counted in characters, including spaces. The app checks only positions and lengths, not the meaning, format or encoding of values.'**
   String get helpLimitsContent;
 
   /// No description provided for @helpDataAndPrivacyTitle.
@@ -424,8 +424,20 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'All record text is parsed in-memory on your device without file system access or external uploads. An AdMob banner is displayed below.'**
+  /// **'Record text is processed on your device only. It is not saved, uploaded or shared, and it is gone when you clear it or close the app. The app saves only your language choice on this device. A standard banner ad (Google AdMob) appears at the bottom of the screen.'**
   String get helpDataAndPrivacyContent;
+
+  /// No description provided for @adPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy options'**
+  String get adPrivacyOptions;
+
+  /// No description provided for @adPrivacyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy options are unavailable. Please try again later.'**
+  String get adPrivacyError;
 }
 
 class _AppLocalizationsDelegate

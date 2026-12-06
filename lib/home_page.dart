@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'help_page.dart';
 
 import 'package:flutter/material.dart';
@@ -79,6 +80,11 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // Records and widths are positional technical text: keep them LTR in RTL
+    // locales, aligned with the label side of the field.
+    final technicalAlign = Directionality.of(context) == TextDirection.rtl
+        ? TextAlign.right
+        : TextAlign.left;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -113,6 +119,8 @@ class _HomePageState extends State<HomePage> {
             TextField(
               key: const ValueKey('record-input'),
               controller: _recordController,
+              textDirection: TextDirection.ltr,
+              textAlign: technicalAlign,
               minLines: 3,
               maxLines: 4,
               keyboardType: TextInputType.multiline,
@@ -127,6 +135,8 @@ class _HomePageState extends State<HomePage> {
             TextField(
               key: const ValueKey('widths-input'),
               controller: _widthsController,
+              textDirection: TextDirection.ltr,
+              textAlign: technicalAlign,
               keyboardType: TextInputType.text,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _inspect(),
@@ -148,11 +158,13 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                TextButton.icon(
-                  key: const ValueKey('clear-button'),
-                  onPressed: _clear,
-                  icon: const Icon(Icons.clear),
-                  label: Text(l10n.clearInput),
+                Flexible(
+                  child: TextButton.icon(
+                    key: const ValueKey('clear-button'),
+                    onPressed: _clear,
+                    icon: const Icon(Icons.clear),
+                    label: Text(l10n.clearInput),
+                  ),
                 ),
               ],
             ),
@@ -200,9 +212,9 @@ class _BottomArea extends StatelessWidget {
             const Divider(height: 1),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   AppAppearanceMenu(
                     selectedStyle: designStyle,
@@ -259,6 +271,7 @@ class _ResultCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final allMatch = result.mismatches.isEmpty;
+    final direction = Directionality.of(context);
     return Card(
       key: const ValueKey('inspection-result'),
       child: Padding(
@@ -273,17 +286,26 @@ class _ResultCard extends StatelessWidget {
                   color: allMatch ? colors.primary : colors.error,
                 ),
                 const SizedBox(width: 8),
+                // Title and status wrap onto two lines on narrow phones
+                // instead of pushing the status off screen.
                 Expanded(
-                  child: Text(
-                    l10n.inspectionResult,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-                Text(
-                  allMatch ? l10n.allRowsMatch : l10n.needsReview,
-                  key: const ValueKey('result-status'),
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: allMatch ? colors.primary : colors.error,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 2,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        l10n.inspectionResult,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      Text(
+                        allMatch ? l10n.allRowsMatch : l10n.needsReview,
+                        key: const ValueKey('result-status'),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: allMatch ? colors.primary : colors.error,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -346,7 +368,7 @@ class _ResultCard extends StatelessWidget {
                     index + 1,
                     result.fieldValues[index].isEmpty
                         ? l10n.emptyValue
-                        : result.fieldValues[index],
+                        : isolateLtr(result.fieldValues[index], direction),
                   ),
                   key: ValueKey('field-${index + 1}'),
                 ),
@@ -355,7 +377,7 @@ class _ResultCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: SelectableText(
-                  l10n.overflowValue(result.overflow),
+                  l10n.overflowValue(isolateLtr(result.overflow, direction)),
                   key: const ValueKey('overflow'),
                 ),
               ),
@@ -493,3 +515,9 @@ _InspectionOutcome _inspectInput({
     ),
   );
 }
+
+/// Wraps raw record text in a Unicode left-to-right isolate when it is shown
+/// inside an RTL sentence, so digits, signs, spaces and punctuation keep their
+/// positional order. LTR text is returned unchanged.
+String isolateLtr(String value, TextDirection direction) =>
+    direction == TextDirection.rtl ? '\u2066$value\u2069' : value;

@@ -38,15 +38,17 @@
   "helpTooltip": "Guida e aiuto",
   "helpTitle": "Guida all'ispettore record a larghezza fissa",
   "helpProblemSolvedTitle": "Problema risolto",
-  "helpProblemSolvedContent": "Ispeziona record di testo a larghezza fissa (bancari, EDI) in base alle larghezze definite, rilevando anomalie di lunghezza.",
+  "helpProblemSolvedContent": "Confronta record di testo a larghezza fissa (ad esempio esportazioni bancarie, EDI o di sistemi legacy) con un elenco di larghezze dei campi: conta le righe la cui lunghezza corrisponde alla larghezza totale e mostra come la prima riga viene suddivisa in campi.",
   "helpHowToUseTitle": "Come usare",
-  "helpHowToUseContent": "Incolla i record a larghezza fissa, inserisci le larghezze dei campi separate da virgola (es. 10, 5, 20) e tocca Ispeziona record.",
+  "helpHowToUseContent": "Incolla o digita le righe in Testo dei record, un record per riga. Inserisci le Larghezze dei campi come numeri interi separati da virgole (ad esempio 3,5,4) e tocca Analizza record. Cancella input svuota entrambi i campi e rimuove il risultato.",
   "helpReadingResultsTitle": "Lettura dei risultati",
-  "helpReadingResultsContent": "Mostra lunghezza attesa, totale righe, righe conformi, anteprima campo per campo e segnala righe troppo corte o lunghe.",
+  "helpReadingResultsContent": "Il risultato mostra Righe, Lunghezza prevista (la somma delle larghezze) e Righe corrispondenti, con Tutte le righe corrispondono oppure Da controllare. Ogni riga non corrispondente è elencata con la sua lunghezza e quanti caratteri mancano o sono in più (vengono mostrate le prime 20). L’anteprima della prima riga mostra i caratteri di ogni campo; il testo oltre l’ultima larghezza compare come Eccedenza.",
   "helpExampleTitle": "Esempio",
-  "helpExampleContent": "Larghezze: \"5, 10\" (Lunghezza attesa = 15)\nRiga: \"12345ABCDEFGHIJ\" -> Campo 1: \"12345\", Campo 2: \"ABCDEFGHIJ\" (Validi 15 caratteri).",
+  "helpExampleContent": "Testo dei record:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nLarghezze dei campi: 3,5,4\nRisultato dell’analisi: Da controllare\nRighe: 3 · Lunghezza prevista: 12 · Righe corrispondenti: 2\nRiga 3 · lunghezza 10 · Mancano 2\nCampo 1: ABC\nCampo 2: 12345\nCampo 3: WXYZ",
   "helpLimitsTitle": "Validazione e limitazioni",
-  "helpLimitsContent": "Ispettore di delimitazione posizionale delle colonne. Non convalida logiche di business, formati bancari o codifiche EBCDIC.",
+  "helpLimitsContent": "Inserisci da 1 a 50 larghezze, ciascuna da 1 a 1000, per un totale massimo di 10000. Il testo dei record può avere fino a 1000 righe e 100000 caratteri; un a capo finale viene ignorato. La lunghezza è contata in caratteri, spazi inclusi. L’app controlla solo posizioni e lunghezze, non il significato, il formato o la codifica dei valori.",
   "helpDataAndPrivacyTitle": "Dati locali e annunci",
-  "helpDataAndPrivacyContent": "Tutti i record sono analizzati in memoria senza accesso al file system né caricamenti. È visualizzato un banner AdMob standard."
+  "helpDataAndPrivacyContent": "Il testo dei record viene elaborato solo sul tuo dispositivo. Non viene salvato, caricato né condiviso e scompare quando lo cancelli o chiudi l’app. L’app salva su questo dispositivo solo la lingua scelta. In fondo allo schermo compare un banner pubblicitario standard (Google AdMob).",
+  "adPrivacyOptions": "Privacy degli annunci",
+  "adPrivacyError": "Le opzioni sulla privacy non sono disponibili. Riprova più tardi."
 }

@@ -151,40 +151,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Inspecte les enregistrements à largeur fixe (EDI, bancaires) selon les largeurs de colonnes, détectant les écarts de longueur.';
+      'Compare des enregistrements texte à largeur fixe (par exemple des exports bancaires, EDI ou de systèmes hérités) à une liste de largeurs de champ : compte les lignes dont la longueur correspond à la largeur totale et montre comment la première ligne est découpée en champs.';
 
   @override
   String get helpHowToUseTitle => 'Mode d\'emploi';
 
   @override
   String get helpHowToUseContent =>
-      'Collez les enregistrements, saisissez les largeurs séparées par des virgules (ex. 10, 5, 20) et appuyez sur Inspecter.';
+      'Collez ou saisissez les lignes dans Texte des enregistrements, un enregistrement par ligne. Saisissez les Largeurs des champs sous forme d’entiers séparés par des virgules (par exemple 3,5,4), puis appuyez sur Inspecter les enregistrements. Effacer la saisie vide les deux champs et supprime le résultat.';
 
   @override
   String get helpReadingResultsTitle => 'Lecture des résultats';
 
   @override
   String get helpReadingResultsContent =>
-      'Affiche la longueur attendue, le total de lignes, les lignes conformes, l\'aperçu par champ et signale les lignes non conformes.';
+      'Le résultat indique Lignes, Longueur attendue (la somme des largeurs) et Lignes conformes, avec Toutes les lignes sont conformes ou À vérifier. Chaque ligne non conforme est listée avec sa longueur et le nombre de caractères manquants ou en trop (les 20 premières sont affichées). L’aperçu de la première ligne montre les caractères de chaque champ ; le texte au-delà de la dernière largeur apparaît comme Dépassement.';
 
   @override
   String get helpExampleTitle => 'Exemple';
 
   @override
   String get helpExampleContent =>
-      'Largeurs : \"5, 10\" (Longueur attendue = 15)\nLigne : \"12345ABCDEFGHIJ\" -> Champ 1 : \"12345\", Champ 2 : \"ABCDEFGHIJ\" (15 car. valide).';
+      'Texte des enregistrements :\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nLargeurs des champs : 3,5,4\nRésultat de l’inspection : À vérifier\nLignes : 3 · Longueur attendue : 12 · Lignes conformes : 2\nLigne 3 · longueur 10 · Il manque 2\nChamp 1 : ABC\nChamp 2 : 12345\nChamp 3 : WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validations et limites';
 
   @override
   String get helpLimitsContent =>
-      'Outil de vérification positionnelle de colonnes. Ne valide pas la logique métier, les formats bancaires ni les encodages EBCDIC.';
+      'Saisissez de 1 à 50 largeurs, chacune de 1 à 1000, pour un total d’au plus 10000. Le texte peut compter jusqu’à 1000 lignes et 100000 caractères ; un saut de ligne final est ignoré. La longueur est comptée en caractères, espaces compris. L’app vérifie seulement les positions et les longueurs, pas le sens, le format ni l’encodage des valeurs.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Données locales et publicités';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tous les enregistrements sont analysés en mémoire sans accès aux fichiers ni téléversement. Une bannière AdMob est affichée en bas.';
+      'Le texte des enregistrements est traité uniquement sur votre appareil. Il n’est ni enregistré, ni envoyé, ni partagé, et disparaît quand vous l’effacez ou fermez l’app. L’app n’enregistre sur cet appareil que la langue choisie. Une bannière publicitaire standard (Google AdMob) s’affiche en bas de l’écran.';
+
+  @override
+  String get adPrivacyOptions => 'Confidentialité des publicités';
+
+  @override
+  String get adPrivacyError =>
+      'Les options de confidentialité sont indisponibles. Réessayez plus tard.';
 }

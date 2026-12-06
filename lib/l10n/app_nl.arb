@@ -38,15 +38,17 @@
   "helpTooltip": "Hulp en gids",
   "helpTitle": "Gids voor vaste-breedterecordinspectie",
   "helpProblemSolvedTitle": "Opgelost probleem",
-  "helpProblemSolvedContent": "Inspecteert vaste-breedterecords (bankgegevens, EDI) op basis van kolombreedtes en detecteert afwijkingen in regelengte.",
+  "helpProblemSolvedContent": "Controleert tekstrecords met vaste breedte (bijvoorbeeld bank-, EDI- of legacy-exports) aan de hand van een lijst veldbreedtes: telt de rijen waarvan de lengte gelijk is aan de totale breedte en toont hoe de eerste rij in velden wordt verdeeld.",
   "helpHowToUseTitle": "Gebruiksaanwijzing",
-  "helpHowToUseContent": "Plak vaste-breedterecords, voer veldbreedtes in gescheiden door komma's (bijv. 10, 5, 20) en tik op Inspecteren.",
+  "helpHowToUseContent": "Plak of typ de rijen in Recordtekst, één record per regel. Voer de Veldbreedtes in als door komma's gescheiden gehele getallen (bijvoorbeeld 3,5,4) en tik op Records inspecteren. Invoer wissen maakt beide velden leeg en verwijdert het resultaat.",
   "helpReadingResultsTitle": "Resultaten aflezen",
-  "helpReadingResultsContent": "Toont verwachte regellengte, totale regels, conforme regels, veld-voor-veldweergave en signaleert te korte/lange regels.",
+  "helpReadingResultsContent": "Het resultaat toont Rijen, Verwachte lengte (de som van de breedtes) en Overeenkomende rijen, met Alle rijen komen overeen of Controle nodig. Elke afwijkende rij wordt vermeld met haar lengte en hoeveel tekens er te weinig of te veel zijn (de eerste 20 worden getoond). Het voorbeeld van de eerste rij toont de tekens van elk veld; tekst na de laatste breedte verschijnt als Overschot.",
   "helpExampleTitle": "Voorbeeld",
-  "helpExampleContent": "Breedtes: \"5, 10\" (Verwachte lengte = 15)\nRegel: \"12345ABCDEFGHIJ\" -> Veld 1: \"12345\", Veld 2: \"ABCDEFGHIJ\" (Geldig 15 tekens).",
+  "helpExampleContent": "Recordtekst:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nVeldbreedtes: 3,5,4\nInspectieresultaat: Controle nodig\nRijen: 3 · Verwachte lengte: 12 · Overeenkomende rijen: 2\nRij 3 · lengte 10 · 2 te kort\nVeld 1: ABC\nVeld 2: 12345\nVeld 3: WXYZ",
   "helpLimitsTitle": "Validatie & Beperkingen",
-  "helpLimitsContent": "Positioneel kolomgrenzenhulpmiddel. Valideert geen bedrijfslogica, bankstandaarden of EBCDIC-coderingen.",
+  "helpLimitsContent": "Voer 1 tot 50 breedtes in, elk van 1 tot 1000, met een totaal van hoogstens 10000. Recordtekst mag tot 1000 rijen en 100000 tekens bevatten; een laatste regeleinde wordt genegeerd. De lengte wordt geteld in tekens, inclusief spaties. De app controleert alleen posities en lengtes, niet de betekenis, het formaat of de codering van waarden.",
   "helpDataAndPrivacyTitle": "Lokale gegevens & Advertenties",
-  "helpDataAndPrivacyContent": "Alle records worden in het geheugen verwerkt zonder bestandstoegang of upload. Onderaan staat een AdMob-banner."
+  "helpDataAndPrivacyContent": "Recordtekst wordt alleen op uw apparaat verwerkt. Hij wordt niet opgeslagen, geüpload of gedeeld en verdwijnt wanneer u hem wist of de app sluit. De app bewaart op dit apparaat alleen de gekozen taal. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).",
+  "adPrivacyOptions": "Privacyopties voor advertenties",
+  "adPrivacyError": "De privacyopties zijn niet beschikbaar. Probeer het later opnieuw."
 }

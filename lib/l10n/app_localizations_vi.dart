@@ -150,40 +150,47 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Kiểm tra các bản ghi văn bản có độ rộng cố định (ngân hàng, EDI) theo độ rộng cột, phát hiện sự chênh lệch độ dài và lệch cột.';
+      'Đối chiếu các bản ghi văn bản có độ rộng cố định (ví dụ dữ liệu xuất từ ngân hàng, EDI hoặc hệ thống cũ) với danh sách độ rộng trường: đếm các hàng có độ dài bằng tổng độ rộng và cho xem hàng đầu tiên được chia thành các trường như thế nào.';
 
   @override
   String get helpHowToUseTitle => 'Cách sử dụng';
 
   @override
   String get helpHowToUseContent =>
-      'Dán các bản ghi độ rộng cố định, nhập độ rộng trường cách nhau bằng dấu phẩy (ví dụ 10, 5, 20) và nhấn Kiểm tra bản ghi.';
+      'Dán hoặc nhập các hàng vào Văn bản bản ghi, mỗi dòng một bản ghi. Nhập Độ rộng trường dưới dạng các số nguyên cách nhau bằng dấu phẩy (ví dụ 3,5,4), rồi nhấn Kiểm tra bản ghi. Xóa dữ liệu nhập làm trống cả hai ô và xóa kết quả.';
 
   @override
   String get helpReadingResultsTitle => 'Đọc kết quả';
 
   @override
   String get helpReadingResultsContent =>
-      'Hiển thị độ dài dòng dự kiến, tổng số dòng, các dòng hợp lệ, xem trước từng trường và gắn cờ các dòng quá ngắn hoặc quá dài.';
+      'Kết quả hiển thị Số hàng, Độ dài dự kiến (tổng các độ rộng) và Số hàng khớp, kèm Tất cả các hàng đều khớp hoặc Cần xem lại. Mỗi hàng không khớp được liệt kê cùng độ dài và số ký tự thiếu hoặc thừa (hiển thị 20 hàng đầu tiên). Xem trước hàng đầu tiên hiển thị các ký tự của từng trường; phần văn bản vượt quá độ rộng cuối cùng hiển thị là Phần dư.';
 
   @override
   String get helpExampleTitle => 'Ví dụ';
 
   @override
   String get helpExampleContent =>
-      'Độ rộng: \"5, 10\" (Độ dài dự kiến = 15)\nDòng: \"12345ABCDEFGHIJ\" -> Trường 1: \"12345\", Trường 2: \"ABCDEFGHIJ\" (Hợp lệ 15 ký tự).';
+      'Văn bản bản ghi:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nĐộ rộng trường: 3,5,4\nKết quả kiểm tra: Cần xem lại\nSố hàng: 3 · Độ dài dự kiến: 12 · Số hàng khớp: 2\nHàng 3 · độ dài 10 · Thiếu 2\nTrường 1: ABC\nTrường 2: 12345\nTrường 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Xác thực & Giới hạn';
 
   @override
   String get helpLimitsContent =>
-      'Chỉ là công cụ kiểm tra ranh giới cột theo vị trí. Không xác thực quy tắc nghiệp vụ, định dạng ngân hàng hoặc mã hóa EBCDIC.';
+      'Nhập từ 1 đến 50 độ rộng, mỗi độ rộng từ 1 đến 1000, tổng không quá 10000. Văn bản bản ghi có thể có tối đa 1000 hàng và 100000 ký tự; dấu xuống dòng cuối cùng được bỏ qua. Độ dài được tính theo ký tự, kể cả dấu cách. Ứng dụng chỉ kiểm tra vị trí và độ dài, không kiểm tra ý nghĩa, định dạng hay mã hóa của giá trị.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dữ liệu cục bộ & Quảng cáo';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tất cả văn bản bản ghi được phân tích trong bộ nhớ mà không cần truy cập tệp hoặc tải lên. Biểu ngữ AdMob hiển thị ở dưới.';
+      'Văn bản bản ghi chỉ được xử lý trên thiết bị của bạn. Văn bản không được lưu, tải lên hay chia sẻ và sẽ mất khi bạn xóa hoặc đóng ứng dụng. Ứng dụng chỉ lưu ngôn ngữ bạn chọn trên thiết bị này. Một biểu ngữ quảng cáo tiêu chuẩn (Google AdMob) hiển thị ở cuối màn hình.';
+
+  @override
+  String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';
+
+  @override
+  String get adPrivacyError =>
+      'Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau.';
 }

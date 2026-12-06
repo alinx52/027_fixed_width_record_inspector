@@ -148,42 +148,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Inspeciona registros posicionais de largura fixa (bancários, EDI) conforme as larguras definidas, detectando divergências.';
+      'Confere registros de texto de largura fixa (por exemplo, exportações bancárias, EDI ou de sistemas legados) com uma lista de larguras de campo: conta as linhas cujo comprimento corresponde à largura total e mostra como a primeira linha é dividida em campos.';
 
   @override
   String get helpHowToUseTitle => 'Como usar';
 
   @override
   String get helpHowToUseContent =>
-      'Cole os registros de largura fixa, insira as larguras separadas por vírgula (ex.: 10, 5, 20) e toque em Inspecionar registros.';
+      'Cole ou digite as linhas em Texto dos registros, um registro por linha. Digite as Larguras dos campos como números inteiros separados por vírgulas (por exemplo, 3,5,4) e toque em Inspecionar registros. Limpar entrada esvazia os dois campos e remove o resultado.';
 
   @override
   String get helpReadingResultsTitle => 'Leitura dos resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Mostra o comprimento esperado, total de linhas, linhas válidas, prévia campo a campo e alerta sobre linhas com erro.';
+      'O resultado mostra Linhas, Comprimento esperado (a soma das larguras) e Linhas correspondentes, com Todas as linhas correspondem ou Precisa de revisão. Cada linha divergente aparece com seu comprimento e quantos caracteres faltam ou sobram (as 20 primeiras são exibidas). A prévia da primeira linha mostra os caracteres de cada campo; o texto além da última largura aparece como Excedente.';
 
   @override
   String get helpExampleTitle => 'Exemplo';
 
   @override
   String get helpExampleContent =>
-      'Larguras: \"5, 10\" (Comprimento esperado = 15)\nLinha: \"12345ABCDEFGHIJ\" -> Campo 1: \"12345\", Campo 2: \"ABCDEFGHIJ\" (15 caract. válidos).';
+      'Texto dos registros:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nLarguras dos campos: 3,5,4\nResultado da inspeção: Precisa de revisão\nLinhas: 3 · Comprimento esperado: 12 · Linhas correspondentes: 2\nLinha 3 · comprimento 10 · Faltam 2\nCampo 1: ABC\nCampo 2: 12345\nCampo 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validação e limites';
 
   @override
   String get helpLimitsContent =>
-      'Inspetor posicional de colunas. Não valida regras de negócios, formatos bancários ou codificações como EBCDIC.';
+      'Digite de 1 a 50 larguras, cada uma de 1 a 1000, com total de no máximo 10000. O texto dos registros aceita até 1000 linhas e 100000 caracteres; uma quebra de linha final é ignorada. O comprimento é contado em caracteres, incluindo espaços. O app verifica apenas posições e comprimentos, não o significado, o formato ou a codificação dos valores.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Todos os registros são analisados na memória sem acesso a arquivos ou envio. Um banner do AdMob é exibido abaixo.';
+      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma escolhido. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
+
+  @override
+  String get adPrivacyOptions => 'Privacidade dos anúncios';
+
+  @override
+  String get adPrivacyError =>
+      'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -329,40 +336,47 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpProblemSolvedContent =>
-      'Inspeciona registros posicionais de largura fixa (bancários, EDI) conforme as larguras definidas, detectando divergências.';
+      'Confere registros de texto de largura fixa (por exemplo, exportações bancárias, EDI ou de sistemas legados) com uma lista de larguras de campo: conta as linhas cujo comprimento corresponde à largura total e mostra como a primeira linha é dividida em campos.';
 
   @override
   String get helpHowToUseTitle => 'Como usar';
 
   @override
   String get helpHowToUseContent =>
-      'Cole os registros de largura fixa, insira as larguras separadas por vírgula (ex.: 10, 5, 20) e toque em Inspecionar registros.';
+      'Cole ou digite as linhas em Texto dos registros, um registro por linha. Digite as Larguras dos campos como números inteiros separados por vírgulas (por exemplo, 3,5,4) e toque em Inspecionar registros. Limpar entrada esvazia os dois campos e remove o resultado.';
 
   @override
   String get helpReadingResultsTitle => 'Leitura dos resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Mostra o comprimento esperado, total de linhas, linhas válidas, prévia campo a campo e alerta sobre linhas com erro.';
+      'O resultado mostra Linhas, Comprimento esperado (a soma das larguras) e Linhas correspondentes, com Todas as linhas correspondem ou Precisa de revisão. Cada linha divergente aparece com seu comprimento e quantos caracteres faltam ou sobram (as 20 primeiras são exibidas). A prévia da primeira linha mostra os caracteres de cada campo; o texto além da última largura aparece como Excedente.';
 
   @override
   String get helpExampleTitle => 'Exemplo';
 
   @override
   String get helpExampleContent =>
-      'Larguras: \"5, 10\" (Comprimento esperado = 15)\nLinha: \"12345ABCDEFGHIJ\" -> Campo 1: \"12345\", Campo 2: \"ABCDEFGHIJ\" (15 caract. válidos).';
+      'Texto dos registros:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nLarguras dos campos: 3,5,4\nResultado da inspeção: Precisa de revisão\nLinhas: 3 · Comprimento esperado: 12 · Linhas correspondentes: 2\nLinha 3 · comprimento 10 · Faltam 2\nCampo 1: ABC\nCampo 2: 12345\nCampo 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validação e limites';
 
   @override
   String get helpLimitsContent =>
-      'Inspetor posicional de colunas. Não valida regras de negócios, formatos bancários ou codificações como EBCDIC.';
+      'Digite de 1 a 50 larguras, cada uma de 1 a 1000, com total de no máximo 10000. O texto dos registros aceita até 1000 linhas e 100000 caracteres; uma quebra de linha final é ignorada. O comprimento é contado em caracteres, incluindo espaços. O app verifica apenas posições e comprimentos, não o significado, o formato ou a codificação dos valores.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Todos os registros são analisados na memória sem acesso a arquivos ou envio. Um banner do AdMob é exibido abaixo.';
+      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma escolhido. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
+
+  @override
+  String get adPrivacyOptions => 'Privacidade dos anúncios';
+
+  @override
+  String get adPrivacyError =>
+      'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
 }

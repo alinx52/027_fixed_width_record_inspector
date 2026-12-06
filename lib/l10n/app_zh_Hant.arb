@@ -38,15 +38,17 @@
   "helpTooltip": "說明與指南",
   "helpTitle": "定寬記錄檢查器指南",
   "helpProblemSolvedTitle": "解決的問題",
-  "helpProblemSolvedContent": "離線依定義的欄位寬度檢查金融、EDI或大型主機匯出的定寬文字記錄，偵測長度不符或位移錯誤的異常行。",
+  "helpProblemSolvedContent": "將固定寬度文字記錄（例如銀行、EDI 或舊系統匯出的資料）與欄位寬度清單進行比對：計算長度等於總寬度的資料列數，並預覽首列如何拆分為各個欄位。",
   "helpHowToUseTitle": "使用方法",
-  "helpHowToUseContent": "貼上定寬文字，輸入以逗號分隔的各欄位寬度（例如 10, 5, 20），接著點擊「檢查記錄」。",
+  "helpHowToUseContent": "在「記錄文字」中貼上或輸入各列，每列一筆記錄。在「欄位寬度」中輸入以逗號分隔的整數（例如 3,5,4），然後點按「檢查記錄」。「清除輸入」會清空兩個輸入欄並移除結果。",
   "helpReadingResultsTitle": "查看結果",
-  "helpReadingResultsContent": "顯示預期行長度、總行數、合格行數，提供各欄位切片預覽，並標記過短或過長的異常行。",
+  "helpReadingResultsContent": "結果會顯示資料列、預期長度（各寬度總和）與相符資料列，並標示「所有資料列皆相符」或「需要檢查」。不相符的資料列會連同長度以及短少或超出的字元數一併列出（最多顯示 20 列）。「首列預覽」顯示每個欄位的字元，超出最後一個寬度的文字會顯示為「溢出」。",
   "helpExampleTitle": "範例",
-  "helpExampleContent": "寬度: \"5, 10\" (預期總長度 = 15字元)\n行: \"12345ABCDEFGHIJ\" -> 欄位 1: \"12345\"，欄位 2: \"ABCDEFGHIJ\" (合規 15字元)。",
+  "helpExampleContent": "記錄文字：\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\n欄位寬度：3,5,4\n檢查結果：需要檢查\n資料列：3 · 預期長度：12 · 相符資料列：2\n第 3 列 · 長度 10 · 短少 2\n欄位 1：ABC\n欄位 2：12345\n欄位 3：WXYZ",
   "helpLimitsTitle": "驗證與限制",
-  "helpLimitsContent": "僅基於字元位置寬度的檢查工具。不驗證欄位業務邏輯有效性，不保證金融清算格式或EBCDIC編碼轉換。",
+  "helpLimitsContent": "請輸入 1 至 50 個寬度，每個介於 1 到 1000，總和不超過 10000。記錄文字最多 1000 列、100000 個字元，結尾的換行會被忽略。長度以字元數計算，包含空格。應用程式只檢查位置與長度，不檢查值的意義、格式或編碼。",
   "helpDataAndPrivacyTitle": "本機資料與廣告",
-  "helpDataAndPrivacyContent": "所有記錄文字僅在裝置記憶體中解析，無檔案系統存取或網路傳輸。螢幕底部顯示標準Google AdMob橫幅廣告。"
+  "helpDataAndPrivacyContent": "記錄文字只會在您的裝置上處理，不會被儲存、上傳或分享，清除或關閉應用程式後即消失。應用程式只會在此裝置上儲存您選擇的語言。螢幕底部會顯示標準橫幅廣告（Google AdMob）。",
+  "adPrivacyOptions": "廣告隱私選項",
+  "adPrivacyError": "暫時無法開啟隱私選項，請稍後再試。"
 }

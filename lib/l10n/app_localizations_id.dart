@@ -150,40 +150,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Memeriksa rekaman teks posisi lebar tetap (perbankan, EDI) berdasarkan lebar kolom, mendeteksi ketidaksesuaian panjang baris.';
+      'Mencocokkan rekaman teks lebar tetap (misalnya ekspor bank, EDI, atau sistem lama) dengan daftar lebar bidang: menghitung baris yang panjangnya sama dengan total lebar dan menampilkan cara baris pertama dibagi menjadi bidang.';
 
   @override
   String get helpHowToUseTitle => 'Cara Penggunaan';
 
   @override
   String get helpHowToUseContent =>
-      'Tempel rekaman lebar tetap, masukkan lebar bidang dipisahkan koma (mis. 10, 5, 20), lalu ketuk Periksa rekaman.';
+      'Tempel atau ketik baris di Teks rekaman, satu rekaman per baris. Masukkan Lebar bidang sebagai bilangan bulat yang dipisahkan koma (misalnya 3,5,4), lalu ketuk Periksa rekaman. Hapus masukan mengosongkan kedua kolom dan menghapus hasil.';
 
   @override
   String get helpReadingResultsTitle => 'Membaca Hasil';
 
   @override
   String get helpReadingResultsContent =>
-      'Menampilkan panjang baris yang diharapkan, total baris, baris yang sesuai, pratinjau per bidang, dan menandai baris yang bermasalah.';
+      'Hasil menampilkan Baris, Panjang yang diharapkan (jumlah semua lebar), dan Baris yang cocok, disertai Semua baris cocok atau Perlu ditinjau. Setiap baris yang tidak cocok dicantumkan beserta panjangnya dan berapa karakter yang kurang atau lebih (20 baris pertama ditampilkan). Pratinjau baris pertama menampilkan karakter setiap bidang; teks setelah lebar terakhir muncul sebagai Kelebihan.';
 
   @override
   String get helpExampleTitle => 'Contoh';
 
   @override
   String get helpExampleContent =>
-      'Lebar: \"5, 10\" (Panjang yang diharapkan = 15)\nBaris: \"12345ABCDEFGHIJ\" -> Bidang 1: \"12345\", Bidang 2: \"ABCDEFGHIJ\" (Valid 15 karakter).';
+      'Teks rekaman:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nLebar bidang: 3,5,4\nHasil pemeriksaan: Perlu ditinjau\nBaris: 3 · Panjang yang diharapkan: 12 · Baris yang cocok: 2\nBaris 3 · panjang 10 · Kurang 2\nBidang 1: ABC\nBidang 2: 12345\nBidang 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validasi & Batasan';
 
   @override
   String get helpLimitsContent =>
-      'Hanya alat pemeriksa batas kolom posisional. Tidak memvalidasi logika bisnis, format kliring bank, atau pengkodean EBCDIC.';
+      'Masukkan 1 sampai 50 lebar, masing-masing 1 sampai 1000, dengan total paling banyak 10000. Teks rekaman boleh berisi hingga 1000 baris dan 100000 karakter; jeda baris terakhir diabaikan. Panjang dihitung dalam karakter, termasuk spasi. Aplikasi hanya memeriksa posisi dan panjang, bukan arti, format, atau pengodean nilai.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Data Lokal & Iklan';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Semua teks rekam diurai di memori tanpa akses file atau unggahan eksternal. Spanduk AdMob ditampilkan di bawah.';
+      'Teks rekaman hanya diproses di perangkat Anda. Teks tidak disimpan, diunggah, atau dibagikan, dan hilang saat Anda menghapusnya atau menutup aplikasi. Aplikasi hanya menyimpan bahasa pilihan Anda di perangkat ini. Banner iklan standar (Google AdMob) ditampilkan di bagian bawah layar.';
+
+  @override
+  String get adPrivacyOptions => 'Opsi privasi iklan';
+
+  @override
+  String get adPrivacyError => 'Opsi privasi tidak tersedia. Coba lagi nanti.';
 }

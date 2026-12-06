@@ -146,40 +146,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      '金融、EDI、メインフレーム等で使用される固定幅テキストを定義された桁数ごとに分解し、長さの不一致やズレのある行をオフラインで検出します。';
+      '銀行、EDI、レガシーシステムの出力などの固定長テキストレコードをフィールド幅のリストと照合します。長さが幅の合計と一致する行を数え、先頭行がどのようにフィールドに分かれるかをプレビューします。';
 
   @override
   String get helpHowToUseTitle => '使用方法';
 
   @override
   String get helpHowToUseContent =>
-      '固定幅テキストを貼り付け、各フィールドの桁数をカンマ区切りで入力（例: 10, 5, 20）し、「レコード検査」をタップします。';
+      'レコードテキストに行を貼り付けるか入力します（1行に1レコード）。フィールド幅にカンマ区切りの整数（例: 3,5,4）を入力し、「レコードを検査」をタップします。「入力を消去」で両方の入力欄と結果が消去されます。';
 
   @override
   String get helpReadingResultsTitle => '結果の見方';
 
   @override
   String get helpReadingResultsContent =>
-      '期待行長、総行数、適合行数とともに、各フィールドの分割プレビューおよび長さが短い・長い異常行を表示します。';
+      '結果には行数、想定文字数（幅の合計）、一致した行と、「すべての行が一致」または「要確認」が表示されます。一致しない行は、長さと不足・超過した文字数とともに最大20行まで一覧表示されます。「先頭行のプレビュー」には各フィールドの文字が表示され、最後の幅を超えた部分は「超過」として表示されます。';
 
   @override
   String get helpExampleTitle => '具体例';
 
   @override
   String get helpExampleContent =>
-      '幅: 「5, 10」（期待行長 = 15文字）\n行: \"12345ABCDEFGHIJ\" -> フィールド 1: \"12345\", フィールド 2: \"ABCDEFGHIJ\" (適合 15文字)。';
+      'レコードテキスト:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nフィールド幅: 3,5,4\n検査結果: 要確認\n行数: 3 · 想定文字数: 12 · 一致した行: 2\n3 行目・長さ 10・2 文字不足\nフィールド 1: ABC\nフィールド 2: 12345\nフィールド 3: WXYZ';
 
   @override
   String get helpLimitsTitle => '検証と制限事項';
 
   @override
   String get helpLimitsContent =>
-      '桁数に基づく位置境界の検査ツールです。各フィールドの業務的な正当性、銀行決済フォーマット、EBCDIC等の特殊文字コードを保証するものではありません。';
+      '幅は1～50個、それぞれ1～1000、合計10000以下で入力してください。レコードテキストは最大1000行・100000文字で、末尾の改行は無視されます。長さはスペースを含む文字数で数えます。アプリが確認するのは位置と長さだけで、値の意味、形式、文字コードは検査しません。';
 
   @override
   String get helpDataAndPrivacyTitle => 'ローカルデータと広告';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '入力されたレコードはファイルアクセスや外部送信なしで端末のメモリ内でのみ処理されます。画面下部に標準AdMobバナーが表示されます。';
+      'レコードテキストは端末内でのみ処理されます。保存、アップロード、共有はされず、消去するかアプリを閉じると消えます。アプリがこの端末に保存するのは選択した言語だけです。画面下部に標準バナー広告（Google AdMob）が表示されます。';
+
+  @override
+  String get adPrivacyOptions => '広告のプライバシー設定';
+
+  @override
+  String get adPrivacyError => 'プライバシー設定を開けません。後でもう一度お試しください。';
 }

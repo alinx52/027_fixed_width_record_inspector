@@ -147,40 +147,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Inspecciona registros de texto de ancho fijo posicional (bancarios, EDI) según anchos de columna, detectando desajustes de longitud.';
+      'Compara registros de texto de ancho fijo (por ejemplo, exportaciones bancarias, EDI o de sistemas heredados) con una lista de anchos de campo: cuenta las filas cuya longitud coincide con el ancho total y muestra cómo se divide la primera fila en campos.';
 
   @override
   String get helpHowToUseTitle => 'Cómo usar';
 
   @override
   String get helpHowToUseContent =>
-      'Pega los registros de ancho fijo, introduce los anchos de campo separados por comas (ej. 10, 5, 20) y pulsa Inspeccionar.';
+      'Pega o escribe las filas en Texto de registros, un registro por línea. Introduce los Anchos de campo como números enteros separados por comas (por ejemplo, 3,5,4) y pulsa Inspeccionar registros. Borrar entrada vacía ambos campos y elimina el resultado.';
 
   @override
   String get helpReadingResultsTitle => 'Interpretación de resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Muestra la longitud esperada, total de líneas, líneas válidas, vista previa por campos y alerta de filas cortas o largas.';
+      'El resultado muestra Filas, Longitud esperada (la suma de los anchos) y Filas coincidentes, junto con Todas las filas coinciden o Requiere revisión. Cada fila que no coincide aparece con su longitud y cuántos caracteres faltan o sobran (se muestran las 20 primeras). La vista previa de la primera fila muestra los caracteres de cada campo; el texto que supera el último ancho aparece como Excedente.';
 
   @override
   String get helpExampleTitle => 'Ejemplo';
 
   @override
   String get helpExampleContent =>
-      'Anchos: \"5, 10\" (Longitud esperada = 15)\nFila: \"12345ABCDEFGHIJ\" -> Campo 1: \"12345\", Campo 2: \"ABCDEFGHIJ\" (Válido 15 caracteres).';
+      'Texto de registros:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nAnchos de campo: 3,5,4\nResultado de la inspección: Requiere revisión\nFilas: 3 · Longitud esperada: 12 · Filas coincidentes: 2\nFila 3 · longitud 10 · Faltan 2\nCampo 1: ABC\nCampo 2: 12345\nCampo 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validaciones y límites';
 
   @override
   String get helpLimitsContent =>
-      'Inspector posicional de límites de columna. No valida lógica de negocio, formatos bancarios ni codificaciones como EBCDIC.';
+      'Introduce de 1 a 50 anchos, cada uno de 1 a 1000, con un total máximo de 10000. El texto de registros admite hasta 1000 filas y 100000 caracteres; se ignora un salto de línea final. La longitud se cuenta en caracteres, incluidos los espacios. La app solo comprueba posiciones y longitudes, no el significado, el formato ni la codificación de los valores.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Datos locales y anuncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Todos los registros se analizan en la memoria sin acceso a archivos ni subida a servidores. Se muestra un banner estándar de AdMob.';
+      'El texto de registros se procesa solo en tu dispositivo. No se guarda, no se sube ni se comparte, y desaparece al borrarlo o cerrar la app. La app solo guarda en este dispositivo el idioma que elijas. En la parte inferior de la pantalla aparece un banner publicitario estándar (Google AdMob).';
+
+  @override
+  String get adPrivacyOptions => 'Opciones de privacidad publicitaria';
+
+  @override
+  String get adPrivacyError =>
+      'Las opciones de privacidad no están disponibles. Inténtalo más tarde.';
 }

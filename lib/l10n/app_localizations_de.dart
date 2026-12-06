@@ -152,40 +152,47 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Prüft Festbreiten-Datensätze (Bankdaten, EDI) anhand definierter Spaltenbreiten offline auf Längenabweichungen und Verschiebungen.';
+      'Prüft Textdatensätze mit fester Breite (z. B. Bank-, EDI- oder Altsystem-Exporte) gegen eine Liste von Feldbreiten: Es zählt die Zeilen, deren Länge der Gesamtbreite entspricht, und zeigt, wie die erste Zeile in Felder aufgeteilt wird.';
 
   @override
   String get helpHowToUseTitle => 'Bedienung';
 
   @override
   String get helpHowToUseContent =>
-      'Fügen Sie Festbreitendatensätze ein, geben Sie Spaltenbreiten kommagetrennt ein (z.B. 10, 5, 20) und tippen Sie auf Prüfen.';
+      'Fügen Sie die Zeilen in „Datensatztext“ ein oder tippen Sie sie ein, ein Datensatz pro Zeile. Geben Sie unter „Feldbreiten“ kommagetrennte ganze Zahlen ein (z. B. 3,5,4) und tippen Sie auf „Datensätze prüfen“. „Eingabe löschen“ leert beide Felder und entfernt das Ergebnis.';
 
   @override
   String get helpReadingResultsTitle => 'Ergebnisse verstehen';
 
   @override
   String get helpReadingResultsContent =>
-      'Zeigt erwartete Zeilenlänge, Gesamtzeilen, konforme Zeilen, Feld-für-Feld-Vorschau und markiert zu kurze/lange Zeilen.';
+      'Das Ergebnis zeigt Zeilen, Erwartete Länge (Summe der Breiten) und Passende Zeilen sowie „Alle Zeilen passen“ oder „Prüfung erforderlich“. Jede abweichende Zeile wird mit ihrer Länge und der Zahl fehlender oder überzähliger Zeichen aufgeführt (die ersten 20 werden angezeigt). Die Vorschau der ersten Zeile zeigt die Zeichen jedes Feldes; Text nach der letzten Breite erscheint als Überhang.';
 
   @override
   String get helpExampleTitle => 'Beispiel';
 
   @override
   String get helpExampleContent =>
-      'Breiten: \"5, 10\" (Erwartete Länge = 15)\nZeile: \"12345ABCDEFGHIJ\" -> Feld 1: \"12345\", Feld 2: \"ABCDEFGHIJ\" (Gültige 15 Zeichen).';
+      'Datensatztext:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nFeldbreiten: 3,5,4\nPrüfergebnis: Prüfung erforderlich\nZeilen: 3 · Erwartete Länge: 12 · Passende Zeilen: 2\nZeile 3 · Länge 10 · 2 zu kurz\nFeld 1: ABC\nFeld 2: 12345\nFeld 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validierung & Grenzen';
 
   @override
   String get helpLimitsContent =>
-      'Reines Werkzeug zur Prüfung von Spaltenpositionen. Validiert keine Geschäftslogik, Banken-Clearings oder EBCDIC-Codierungen.';
+      'Geben Sie 1 bis 50 Breiten ein, jede von 1 bis 1000, insgesamt höchstens 10000. Der Datensatztext darf bis zu 1000 Zeilen und 100000 Zeichen haben; ein abschließender Zeilenumbruch wird ignoriert. Die Länge wird in Zeichen einschließlich Leerzeichen gezählt. Die App prüft nur Positionen und Längen, nicht Bedeutung, Format oder Kodierung der Werte.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Lokale Daten & Werbung';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Alle Datensätze werden im Speicher verarbeitet, ohne Dateizugriff oder Uploads. Unten wird ein AdMob-Banner angezeigt.';
+      'Der Datensatztext wird nur auf Ihrem Gerät verarbeitet. Er wird weder gespeichert noch hochgeladen oder geteilt und verschwindet, wenn Sie ihn löschen oder die App schließen. Die App speichert auf diesem Gerät nur die gewählte Sprache. Unten auf dem Bildschirm wird ein Standard-Werbebanner (Google AdMob) angezeigt.';
+
+  @override
+  String get adPrivacyOptions => 'Datenschutz für Werbung';
+
+  @override
+  String get adPrivacyError =>
+      'Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen.';
 }

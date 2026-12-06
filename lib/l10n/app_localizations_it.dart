@@ -150,40 +150,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Ispeziona record di testo a larghezza fissa (bancari, EDI) in base alle larghezze definite, rilevando anomalie di lunghezza.';
+      'Confronta record di testo a larghezza fissa (ad esempio esportazioni bancarie, EDI o di sistemi legacy) con un elenco di larghezze dei campi: conta le righe la cui lunghezza corrisponde alla larghezza totale e mostra come la prima riga viene suddivisa in campi.';
 
   @override
   String get helpHowToUseTitle => 'Come usare';
 
   @override
   String get helpHowToUseContent =>
-      'Incolla i record a larghezza fissa, inserisci le larghezze dei campi separate da virgola (es. 10, 5, 20) e tocca Ispeziona record.';
+      'Incolla o digita le righe in Testo dei record, un record per riga. Inserisci le Larghezze dei campi come numeri interi separati da virgole (ad esempio 3,5,4) e tocca Analizza record. Cancella input svuota entrambi i campi e rimuove il risultato.';
 
   @override
   String get helpReadingResultsTitle => 'Lettura dei risultati';
 
   @override
   String get helpReadingResultsContent =>
-      'Mostra lunghezza attesa, totale righe, righe conformi, anteprima campo per campo e segnala righe troppo corte o lunghe.';
+      'Il risultato mostra Righe, Lunghezza prevista (la somma delle larghezze) e Righe corrispondenti, con Tutte le righe corrispondono oppure Da controllare. Ogni riga non corrispondente è elencata con la sua lunghezza e quanti caratteri mancano o sono in più (vengono mostrate le prime 20). L’anteprima della prima riga mostra i caratteri di ogni campo; il testo oltre l’ultima larghezza compare come Eccedenza.';
 
   @override
   String get helpExampleTitle => 'Esempio';
 
   @override
   String get helpExampleContent =>
-      'Larghezze: \"5, 10\" (Lunghezza attesa = 15)\nRiga: \"12345ABCDEFGHIJ\" -> Campo 1: \"12345\", Campo 2: \"ABCDEFGHIJ\" (Validi 15 caratteri).';
+      'Testo dei record:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nLarghezze dei campi: 3,5,4\nRisultato dell’analisi: Da controllare\nRighe: 3 · Lunghezza prevista: 12 · Righe corrispondenti: 2\nRiga 3 · lunghezza 10 · Mancano 2\nCampo 1: ABC\nCampo 2: 12345\nCampo 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validazione e limitazioni';
 
   @override
   String get helpLimitsContent =>
-      'Ispettore di delimitazione posizionale delle colonne. Non convalida logiche di business, formati bancari o codifiche EBCDIC.';
+      'Inserisci da 1 a 50 larghezze, ciascuna da 1 a 1000, per un totale massimo di 10000. Il testo dei record può avere fino a 1000 righe e 100000 caratteri; un a capo finale viene ignorato. La lunghezza è contata in caratteri, spazi inclusi. L’app controlla solo posizioni e lunghezze, non il significato, il formato o la codifica dei valori.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dati locali e annunci';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tutti i record sono analizzati in memoria senza accesso al file system né caricamenti. È visualizzato un banner AdMob standard.';
+      'Il testo dei record viene elaborato solo sul tuo dispositivo. Non viene salvato, caricato né condiviso e scompare quando lo cancelli o chiudi l’app. L’app salva su questo dispositivo solo la lingua scelta. In fondo allo schermo compare un banner pubblicitario standard (Google AdMob).';
+
+  @override
+  String get adPrivacyOptions => 'Privacy degli annunci';
+
+  @override
+  String get adPrivacyError =>
+      'Le opzioni sulla privacy non sono disponibili. Riprova più tardi.';
 }

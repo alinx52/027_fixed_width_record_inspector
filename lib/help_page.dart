@@ -1,3 +1,5 @@
+import 'ad_privacy_options.dart';
+
 import 'package:flutter/material.dart';
 
 import 'l10n/app_localizations.dart';
@@ -10,13 +12,12 @@ class HelpPage extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(localizations.helpTitle),
-      ),
+      appBar: AppBar(title: Text(localizations.helpTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           children: [
+            const AdPrivacyOptions(),
             _buildSection(
               context: context,
               title: localizations.helpProblemSolvedTitle,

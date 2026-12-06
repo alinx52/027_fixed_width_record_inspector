@@ -35,31 +35,36 @@ void main() {
     expect(find.byType(HelpPage), findsNothing);
   });
 
-  testWidgets('Help page displays localized text in en, ko, ar and supports RTL', (
-    WidgetTester tester,
-  ) async {
-    for (final locale in [const Locale('en'), const Locale('ko'), const Locale('ar')]) {
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: const HelpPage(),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(HelpPage), findsOneWidget);
-      if (locale.languageCode == 'ar') {
-        expect(
-          Directionality.of(tester.element(find.byType(HelpPage))),
-          TextDirection.rtl,
+  testWidgets(
+    'Help page displays localized text in en, ko, ar and supports RTL',
+    (WidgetTester tester) async {
+      for (final locale in [
+        const Locale('en'),
+        const Locale('ko'),
+        const Locale('ar'),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const HelpPage(),
+          ),
         );
-      } else {
-        expect(
-          Directionality.of(tester.element(find.byType(HelpPage))),
-          TextDirection.ltr,
-        );
+        await tester.pumpAndSettle();
+        expect(find.byType(HelpPage), findsOneWidget);
+        if (locale.languageCode == 'ar') {
+          expect(
+            Directionality.of(tester.element(find.byType(HelpPage))),
+            TextDirection.rtl,
+          );
+        } else {
+          expect(
+            Directionality.of(tester.element(find.byType(HelpPage))),
+            TextDirection.ltr,
+          );
+        }
       }
-    }
-  });
+    },
+  );
 }

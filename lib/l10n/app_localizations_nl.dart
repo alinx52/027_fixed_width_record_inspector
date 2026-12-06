@@ -152,40 +152,47 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Inspecteert vaste-breedterecords (bankgegevens, EDI) op basis van kolombreedtes en detecteert afwijkingen in regelengte.';
+      'Controleert tekstrecords met vaste breedte (bijvoorbeeld bank-, EDI- of legacy-exports) aan de hand van een lijst veldbreedtes: telt de rijen waarvan de lengte gelijk is aan de totale breedte en toont hoe de eerste rij in velden wordt verdeeld.';
 
   @override
   String get helpHowToUseTitle => 'Gebruiksaanwijzing';
 
   @override
   String get helpHowToUseContent =>
-      'Plak vaste-breedterecords, voer veldbreedtes in gescheiden door komma\'s (bijv. 10, 5, 20) en tik op Inspecteren.';
+      'Plak of typ de rijen in Recordtekst, één record per regel. Voer de Veldbreedtes in als door komma\'s gescheiden gehele getallen (bijvoorbeeld 3,5,4) en tik op Records inspecteren. Invoer wissen maakt beide velden leeg en verwijdert het resultaat.';
 
   @override
   String get helpReadingResultsTitle => 'Resultaten aflezen';
 
   @override
   String get helpReadingResultsContent =>
-      'Toont verwachte regellengte, totale regels, conforme regels, veld-voor-veldweergave en signaleert te korte/lange regels.';
+      'Het resultaat toont Rijen, Verwachte lengte (de som van de breedtes) en Overeenkomende rijen, met Alle rijen komen overeen of Controle nodig. Elke afwijkende rij wordt vermeld met haar lengte en hoeveel tekens er te weinig of te veel zijn (de eerste 20 worden getoond). Het voorbeeld van de eerste rij toont de tekens van elk veld; tekst na de laatste breedte verschijnt als Overschot.';
 
   @override
   String get helpExampleTitle => 'Voorbeeld';
 
   @override
   String get helpExampleContent =>
-      'Breedtes: \"5, 10\" (Verwachte lengte = 15)\nRegel: \"12345ABCDEFGHIJ\" -> Veld 1: \"12345\", Veld 2: \"ABCDEFGHIJ\" (Geldig 15 tekens).';
+      'Recordtekst:\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\nVeldbreedtes: 3,5,4\nInspectieresultaat: Controle nodig\nRijen: 3 · Verwachte lengte: 12 · Overeenkomende rijen: 2\nRij 3 · lengte 10 · 2 te kort\nVeld 1: ABC\nVeld 2: 12345\nVeld 3: WXYZ';
 
   @override
   String get helpLimitsTitle => 'Validatie & Beperkingen';
 
   @override
   String get helpLimitsContent =>
-      'Positioneel kolomgrenzenhulpmiddel. Valideert geen bedrijfslogica, bankstandaarden of EBCDIC-coderingen.';
+      'Voer 1 tot 50 breedtes in, elk van 1 tot 1000, met een totaal van hoogstens 10000. Recordtekst mag tot 1000 rijen en 100000 tekens bevatten; een laatste regeleinde wordt genegeerd. De lengte wordt geteld in tekens, inclusief spaties. De app controleert alleen posities en lengtes, niet de betekenis, het formaat of de codering van waarden.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Lokale gegevens & Advertenties';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Alle records worden in het geheugen verwerkt zonder bestandstoegang of upload. Onderaan staat een AdMob-banner.';
+      'Recordtekst wordt alleen op uw apparaat verwerkt. Hij wordt niet opgeslagen, geüpload of gedeeld en verdwijnt wanneer u hem wist of de app sluit. De app bewaart op dit apparaat alleen de gekozen taal. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).';
+
+  @override
+  String get adPrivacyOptions => 'Privacyopties voor advertenties';
+
+  @override
+  String get adPrivacyError =>
+      'De privacyopties zijn niet beschikbaar. Probeer het later opnieuw.';
 }

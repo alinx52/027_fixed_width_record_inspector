@@ -38,15 +38,17 @@
   "helpTooltip": "帮助与指南",
   "helpTitle": "定宽记录检查器指南",
   "helpProblemSolvedTitle": "解决的问题",
-  "helpProblemSolvedContent": "离线按照定义的字段宽度检查金融、EDI或主机导出的定宽文本记录，检测长度不符或列边界错位的异常行。",
+  "helpProblemSolvedContent": "将定宽文本记录（例如银行、EDI 或旧系统导出的数据）与字段宽度列表进行核对：统计长度等于总宽度的行数，并预览首行如何拆分为各个字段。",
   "helpHowToUseTitle": "使用方法",
-  "helpHowToUseContent": "粘贴定宽文本，输入以逗号分隔的各字段宽度（例如 10, 5, 20），然后点击“检查记录”。",
+  "helpHowToUseContent": "在“记录文本”中粘贴或输入各行，每行一条记录。在“字段宽度”中输入以逗号分隔的整数（例如 3,5,4），然后点按“检查记录”。“清除输入”会清空两个输入框并移除结果。",
   "helpReadingResultsTitle": "查看结果",
-  "helpReadingResultsContent": "显示预期行长度、总行数、合规行数，提供按字段切片预览，并标出过短或过长的不合规行。",
+  "helpReadingResultsContent": "结果显示行数、预期长度（各宽度之和）和匹配行数，并标明“所有行均匹配”或“需要检查”。不匹配的行会连同其长度以及短缺或超出的字符数一起列出（最多显示 20 行）。“首行预览”显示每个字段的字符，超出最后一个宽度的文本显示为“溢出”。",
   "helpExampleTitle": "示例",
-  "helpExampleContent": "宽度: \"5, 10\" (预期总长度 = 15字符)\n行: \"12345ABCDEFGHIJ\" -> 字段 1: \"12345\"，字段 2: \"ABCDEFGHIJ\" (合规 15字符)。",
+  "helpExampleContent": "记录文本：\nABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ\n字段宽度：3,5,4\n检查结果：需要检查\n行数：3 · 预期长度：12 · 匹配行数：2\n第 3 行 · 长度 10 · 短 2\n字段 1：ABC\n字段 2：12345\n字段 3：WXYZ",
   "helpLimitsTitle": "验证与限制",
-  "helpLimitsContent": "仅基于字符位置宽度的检查工具。不验证各字段业务逻辑有效性，不保证银行清算格式或EBCDIC等特种编码转换。",
+  "helpLimitsContent": "请输入 1 至 50 个宽度，每个为 1 至 1000，总和不超过 10000。记录文本最多 1000 行、100000 个字符，末尾的换行会被忽略。长度按字符数计算，包括空格。应用只检查位置和长度，不检查值的含义、格式或编码。",
   "helpDataAndPrivacyTitle": "本地数据与广告",
-  "helpDataAndPrivacyContent": "所有记录文本仅在设备内存中解析，无文件系统访问与网络上传。屏幕底部展示标准Google AdMob横幅广告。"
+  "helpDataAndPrivacyContent": "记录文本仅在您的设备上处理，不会被保存、上传或分享，清除或关闭应用后即消失。应用只在此设备上保存您选择的语言。屏幕底部会显示标准横幅广告（Google AdMob）。",
+  "adPrivacyOptions": "广告隐私选项",
+  "adPrivacyError": "暂时无法打开隐私选项，请稍后重试。"
 }

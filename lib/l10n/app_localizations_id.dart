@@ -185,7 +185,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Teks rekaman hanya diproses di perangkat Anda. Teks tidak disimpan, diunggah, atau dibagikan, dan hilang saat Anda menghapusnya atau menutup aplikasi. Aplikasi hanya menyimpan bahasa pilihan Anda di perangkat ini. Banner iklan standar (Google AdMob) ditampilkan di bagian bawah layar.';
+      'Teks rekaman hanya diproses di perangkat Anda. Teks tidak disimpan, diunggah, atau dibagikan, dan hilang saat Anda menghapusnya atau menutup aplikasi. Aplikasi hanya menyimpan pilihan bahasa dan tampilan Anda di perangkat ini. Banner iklan standar (Google AdMob) ditampilkan di bagian bawah layar.';
 
   @override
   String get adPrivacyOptions => 'Opsi privasi iklan';

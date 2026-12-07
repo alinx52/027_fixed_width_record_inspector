@@ -182,7 +182,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'El texto de registros se procesa solo en tu dispositivo. No se guarda, no se sube ni se comparte, y desaparece al borrarlo o cerrar la app. La app solo guarda en este dispositivo el idioma que elijas. En la parte inferior de la pantalla aparece un banner publicitario estándar (Google AdMob).';
+      'El texto de registros se procesa solo en tu dispositivo. No se guarda, no se sube ni se comparte, y desaparece al borrarlo o cerrar la app. La app solo guarda en este dispositivo el idioma y la apariencia que elijas. En la parte inferior de la pantalla aparece un banner publicitario estándar (Google AdMob).';
 
   @override
   String get adPrivacyOptions => 'Opciones de privacidad publicitaria';

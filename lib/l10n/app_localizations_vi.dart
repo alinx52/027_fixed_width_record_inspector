@@ -185,7 +185,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Văn bản bản ghi chỉ được xử lý trên thiết bị của bạn. Văn bản không được lưu, tải lên hay chia sẻ và sẽ mất khi bạn xóa hoặc đóng ứng dụng. Ứng dụng chỉ lưu ngôn ngữ bạn chọn trên thiết bị này. Một biểu ngữ quảng cáo tiêu chuẩn (Google AdMob) hiển thị ở cuối màn hình.';
+      'Văn bản bản ghi chỉ được xử lý trên thiết bị của bạn. Văn bản không được lưu, tải lên hay chia sẻ và sẽ mất khi bạn xóa hoặc đóng ứng dụng. Ứng dụng chỉ lưu ngôn ngữ và giao diện bạn chọn trên thiết bị này. Một biểu ngữ quảng cáo tiêu chuẩn (Google AdMob) hiển thị ở cuối màn hình.';
 
   @override
   String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';

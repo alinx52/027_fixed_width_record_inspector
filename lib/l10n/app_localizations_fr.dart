@@ -186,7 +186,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Le texte des enregistrements est traité uniquement sur votre appareil. Il n’est ni enregistré, ni envoyé, ni partagé, et disparaît quand vous l’effacez ou fermez l’app. L’app n’enregistre sur cet appareil que la langue choisie. Une bannière publicitaire standard (Google AdMob) s’affiche en bas de l’écran.';
+      'Le texte des enregistrements est traité uniquement sur votre appareil. Il n’est ni enregistré, ni envoyé, ni partagé, et disparaît quand vous l’effacez ou fermez l’app. L’app n’enregistre sur cet appareil que la langue et l’apparence choisies. Une bannière publicitaire standard (Google AdMob) s’affiche en bas de l’écran.';
 
   @override
   String get adPrivacyOptions => 'Confidentialité des publicités';

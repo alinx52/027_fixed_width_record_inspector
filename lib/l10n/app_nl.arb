@@ -48,7 +48,7 @@
   "helpLimitsTitle": "Validatie & Beperkingen",
   "helpLimitsContent": "Voer 1 tot 50 breedtes in, elk van 1 tot 1000, met een totaal van hoogstens 10000. Recordtekst mag tot 1000 rijen en 100000 tekens bevatten; een laatste regeleinde wordt genegeerd. De lengte wordt geteld in tekens, inclusief spaties. De app controleert alleen posities en lengtes, niet de betekenis, het formaat of de codering van waarden.",
   "helpDataAndPrivacyTitle": "Lokale gegevens & Advertenties",
-  "helpDataAndPrivacyContent": "Recordtekst wordt alleen op uw apparaat verwerkt. Hij wordt niet opgeslagen, geüpload of gedeeld en verdwijnt wanneer u hem wist of de app sluit. De app bewaart op dit apparaat alleen de gekozen taal. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).",
+  "helpDataAndPrivacyContent": "Recordtekst wordt alleen op uw apparaat verwerkt. Hij wordt niet opgeslagen, geüpload of gedeeld en verdwijnt wanneer u hem wist of de app sluit. De app bewaart op dit apparaat alleen de gekozen taal en weergave. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).",
   "adPrivacyOptions": "Privacyopties voor advertenties",
   "adPrivacyError": "De privacyopties zijn niet beschikbaar. Probeer het later opnieuw."
 }

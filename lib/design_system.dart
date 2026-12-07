@@ -64,9 +64,9 @@ ThemeData buildAppTheme(Brightness brightness, {String? styleOverride}) {
   return ThemeData(
     useMaterial3: true,
     colorScheme: colorScheme,
-    visualDensity: appDesignDensity == 'compact'
-        ? const VisualDensity(horizontal: -1, vertical: -1)
-        : VisualDensity.standard,
+    // Density stays 0 on both axes: a negative value shrinks the padded tap
+    // targets of buttons, chip delete icons and radios below 48 dp.
+    visualDensity: VisualDensity.standard,
     scaffoldBackgroundColor: scaffoldColor,
     appBarTheme: AppBarTheme(
       backgroundColor: scaffoldColor,

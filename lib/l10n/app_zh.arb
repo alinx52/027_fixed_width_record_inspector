@@ -49,7 +49,7 @@
   "helpLimitsTitle": "验证与限制",
   "helpLimitsContent": "请输入 1 至 50 个宽度，每个为 1 至 1000，总和不超过 10000。记录文本最多 1000 行、100000 个字符，末尾的换行会被忽略。长度按字符数计算，包括空格。应用只检查位置和长度，不检查值的含义、格式或编码。",
   "helpDataAndPrivacyTitle": "本地数据与广告",
-  "helpDataAndPrivacyContent": "记录文本仅在您的设备上处理，不会被保存、上传或分享，清除或关闭应用后即消失。应用只在此设备上保存您选择的语言。屏幕底部会显示标准横幅广告（Google AdMob）。",
+  "helpDataAndPrivacyContent": "记录文本仅在您的设备上处理，不会被保存、上传或分享，清除或关闭应用后即消失。应用只在此设备上保存您选择的语言和外观。屏幕底部会显示标准横幅广告（Google AdMob）。",
   "adPrivacyOptions": "广告隐私选项",
   "adPrivacyError": "暂时无法打开隐私选项，请稍后重试。"
 }

@@ -181,7 +181,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '记录文本仅在您的设备上处理，不会被保存、上传或分享，清除或关闭应用后即消失。应用只在此设备上保存您选择的语言。屏幕底部会显示标准横幅广告（Google AdMob）。';
+      '记录文本仅在您的设备上处理，不会被保存、上传或分享，清除或关闭应用后即消失。应用只在此设备上保存您选择的语言和外观。屏幕底部会显示标准横幅广告（Google AdMob）。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
@@ -366,7 +366,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '记录文本仅在您的设备上处理，不会被保存、上传或分享，清除或关闭应用后即消失。应用只在此设备上保存您选择的语言。屏幕底部会显示标准横幅广告（Google AdMob）。';
+      '记录文本仅在您的设备上处理，不会被保存、上传或分享，清除或关闭应用后即消失。应用只在此设备上保存您选择的语言和外观。屏幕底部会显示标准横幅广告（Google AdMob）。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
@@ -551,7 +551,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '記錄文字只會在您的裝置上處理，不會被儲存、上傳或分享，清除或關閉應用程式後即消失。應用程式只會在此裝置上儲存您選擇的語言。螢幕底部會顯示標準橫幅廣告（Google AdMob）。';
+      '記錄文字只會在您的裝置上處理，不會被儲存、上傳或分享，清除或關閉應用程式後即消失。應用程式只會在此裝置上儲存您選擇的語言和外觀。螢幕底部會顯示標準橫幅廣告（Google AdMob）。';
 
   @override
   String get adPrivacyOptions => '廣告隱私選項';

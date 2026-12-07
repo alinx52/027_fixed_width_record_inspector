@@ -48,7 +48,7 @@
   "helpLimitsTitle": "Validierung & Grenzen",
   "helpLimitsContent": "Geben Sie 1 bis 50 Breiten ein, jede von 1 bis 1000, insgesamt höchstens 10000. Der Datensatztext darf bis zu 1000 Zeilen und 100000 Zeichen haben; ein abschließender Zeilenumbruch wird ignoriert. Die Länge wird in Zeichen einschließlich Leerzeichen gezählt. Die App prüft nur Positionen und Längen, nicht Bedeutung, Format oder Kodierung der Werte.",
   "helpDataAndPrivacyTitle": "Lokale Daten & Werbung",
-  "helpDataAndPrivacyContent": "Der Datensatztext wird nur auf Ihrem Gerät verarbeitet. Er wird weder gespeichert noch hochgeladen oder geteilt und verschwindet, wenn Sie ihn löschen oder die App schließen. Die App speichert auf diesem Gerät nur die gewählte Sprache. Unten auf dem Bildschirm wird ein Standard-Werbebanner (Google AdMob) angezeigt.",
+  "helpDataAndPrivacyContent": "Der Datensatztext wird nur auf Ihrem Gerät verarbeitet. Er wird weder gespeichert noch hochgeladen oder geteilt und verschwindet, wenn Sie ihn löschen oder die App schließen. Die App speichert auf diesem Gerät nur die gewählte Sprache und Darstellung. Unten auf dem Bildschirm wird ein Standard-Werbebanner (Google AdMob) angezeigt.",
   "adPrivacyOptions": "Datenschutz für Werbung",
   "adPrivacyError": "Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen."
 }

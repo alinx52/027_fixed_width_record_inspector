@@ -187,7 +187,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Der Datensatztext wird nur auf Ihrem Gerät verarbeitet. Er wird weder gespeichert noch hochgeladen oder geteilt und verschwindet, wenn Sie ihn löschen oder die App schließen. Die App speichert auf diesem Gerät nur die gewählte Sprache. Unten auf dem Bildschirm wird ein Standard-Werbebanner (Google AdMob) angezeigt.';
+      'Der Datensatztext wird nur auf Ihrem Gerät verarbeitet. Er wird weder gespeichert noch hochgeladen oder geteilt und verschwindet, wenn Sie ihn löschen oder die App schließen. Die App speichert auf diesem Gerät nur die gewählte Sprache und Darstellung. Unten auf dem Bildschirm wird ein Standard-Werbebanner (Google AdMob) angezeigt.';
 
   @override
   String get adPrivacyOptions => 'Datenschutz für Werbung';

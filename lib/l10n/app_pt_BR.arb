@@ -48,7 +48,7 @@
   "helpLimitsTitle": "Validação e limites",
   "helpLimitsContent": "Digite de 1 a 50 larguras, cada uma de 1 a 1000, com total de no máximo 10000. O texto dos registros aceita até 1000 linhas e 100000 caracteres; uma quebra de linha final é ignorada. O comprimento é contado em caracteres, incluindo espaços. O app verifica apenas posições e comprimentos, não o significado, o formato ou a codificação dos valores.",
   "helpDataAndPrivacyTitle": "Dados locais e anúncios",
-  "helpDataAndPrivacyContent": "O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma escolhido. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.",
+  "helpDataAndPrivacyContent": "O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma e a aparência escolhidos. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.",
   "adPrivacyOptions": "Privacidade dos anúncios",
   "adPrivacyError": "As opções de privacidade estão indisponíveis. Tente novamente mais tarde."
 }

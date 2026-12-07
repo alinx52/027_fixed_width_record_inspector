@@ -48,7 +48,7 @@
   "helpLimitsTitle": "Validasi & Batasan",
   "helpLimitsContent": "Masukkan 1 sampai 50 lebar, masing-masing 1 sampai 1000, dengan total paling banyak 10000. Teks rekaman boleh berisi hingga 1000 baris dan 100000 karakter; jeda baris terakhir diabaikan. Panjang dihitung dalam karakter, termasuk spasi. Aplikasi hanya memeriksa posisi dan panjang, bukan arti, format, atau pengodean nilai.",
   "helpDataAndPrivacyTitle": "Data Lokal & Iklan",
-  "helpDataAndPrivacyContent": "Teks rekaman hanya diproses di perangkat Anda. Teks tidak disimpan, diunggah, atau dibagikan, dan hilang saat Anda menghapusnya atau menutup aplikasi. Aplikasi hanya menyimpan bahasa pilihan Anda di perangkat ini. Banner iklan standar (Google AdMob) ditampilkan di bagian bawah layar.",
+  "helpDataAndPrivacyContent": "Teks rekaman hanya diproses di perangkat Anda. Teks tidak disimpan, diunggah, atau dibagikan, dan hilang saat Anda menghapusnya atau menutup aplikasi. Aplikasi hanya menyimpan pilihan bahasa dan tampilan Anda di perangkat ini. Banner iklan standar (Google AdMob) ditampilkan di bagian bawah layar.",
   "adPrivacyOptions": "Opsi privasi iklan",
   "adPrivacyError": "Opsi privasi tidak tersedia. Coba lagi nanti."
 }

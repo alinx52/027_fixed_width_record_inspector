@@ -187,7 +187,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Recordtekst wordt alleen op uw apparaat verwerkt. Hij wordt niet opgeslagen, geüpload of gedeeld en verdwijnt wanneer u hem wist of de app sluit. De app bewaart op dit apparaat alleen de gekozen taal. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).';
+      'Recordtekst wordt alleen op uw apparaat verwerkt. Hij wordt niet opgeslagen, geüpload of gedeeld en verdwijnt wanneer u hem wist of de app sluit. De app bewaart op dit apparaat alleen de gekozen taal en weergave. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).';
 
   @override
   String get adPrivacyOptions => 'Privacyopties voor advertenties';

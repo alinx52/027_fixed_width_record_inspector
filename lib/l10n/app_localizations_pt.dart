@@ -183,7 +183,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma escolhido. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
+      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma e a aparência escolhidos. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -371,7 +371,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma escolhido. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
+      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma e a aparência escolhidos. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';

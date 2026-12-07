@@ -185,7 +185,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Il testo dei record viene elaborato solo sul tuo dispositivo. Non viene salvato, caricato né condiviso e scompare quando lo cancelli o chiudi l’app. L’app salva su questo dispositivo solo la lingua scelta. In fondo allo schermo compare un banner pubblicitario standard (Google AdMob).';
+      'Il testo dei record viene elaborato solo sul tuo dispositivo. Non viene salvato, caricato né condiviso e scompare quando lo cancelli o chiudi l’app. L’app salva su questo dispositivo solo la lingua e l’aspetto scelti. In fondo allo schermo compare un banner pubblicitario standard (Google AdMob).';
 
   @override
   String get adPrivacyOptions => 'Privacy degli annunci';

@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Record text is processed on your device only. It is not saved, uploaded or shared, and it is gone when you clear it or close the app. The app saves only your language choice on this device. A standard banner ad (Google AdMob) appears at the bottom of the screen.';
+      'Record text is processed on your device only. It is not saved, uploaded or shared, and it is gone when you clear it or close the app. The app saves only your language and appearance choices on this device. A standard banner ad (Google AdMob) appears at the bottom of the screen.';
 
   @override
   String get adPrivacyOptions => 'Ad privacy options';

@@ -48,7 +48,7 @@
   "helpLimitsTitle": "驗證與限制",
   "helpLimitsContent": "請輸入 1 至 50 個寬度，每個介於 1 到 1000，總和不超過 10000。記錄文字最多 1000 列、100000 個字元，結尾的換行會被忽略。長度以字元數計算，包含空格。應用程式只檢查位置與長度，不檢查值的意義、格式或編碼。",
   "helpDataAndPrivacyTitle": "本機資料與廣告",
-  "helpDataAndPrivacyContent": "記錄文字只會在您的裝置上處理，不會被儲存、上傳或分享，清除或關閉應用程式後即消失。應用程式只會在此裝置上儲存您選擇的語言。螢幕底部會顯示標準橫幅廣告（Google AdMob）。",
+  "helpDataAndPrivacyContent": "記錄文字只會在您的裝置上處理，不會被儲存、上傳或分享，清除或關閉應用程式後即消失。應用程式只會在此裝置上儲存您選擇的語言和外觀。螢幕底部會顯示標準橫幅廣告（Google AdMob）。",
   "adPrivacyOptions": "廣告隱私選項",
   "adPrivacyError": "暫時無法開啟隱私選項，請稍後再試。"
 }

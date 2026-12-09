@@ -181,11 +181,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'レコードテキストは端末内でのみ処理されます。保存、アップロード、共有はされず、消去するかアプリを閉じると消えます。アプリがこの端末に保存するのは選択した言語と外観だけです。画面下部に標準バナー広告（Google AdMob）が表示されます。';
+      'レコードテキストとフィールド幅は端末内でのみ処理され、アップロードや共有はされません。最新の入力と結果はこの端末に保存され、次にアプリを開いたときに復元されます。「入力を消去」で削除できます。アプリは選択した言語と外観もこの端末に保存します。画面下部に標準バナー広告（Google AdMob）が表示されます。';
 
   @override
   String get adPrivacyOptions => '広告のプライバシー設定';
 
   @override
   String get adPrivacyError => 'プライバシー設定を開けません。後でもう一度お試しください。';
+
+  @override
+  String get copyResultTooltip => '結果をコピー';
+
+  @override
+  String get shareResultTooltip => '結果を共有';
+
+  @override
+  String get resultCopied => '結果をコピーしました';
+
+  @override
+  String get tryExample => '例を試す';
 }

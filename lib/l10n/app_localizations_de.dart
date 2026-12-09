@@ -187,7 +187,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Der Datensatztext wird nur auf Ihrem Gerät verarbeitet. Er wird weder gespeichert noch hochgeladen oder geteilt und verschwindet, wenn Sie ihn löschen oder die App schließen. Die App speichert auf diesem Gerät nur die gewählte Sprache und Darstellung. Unten auf dem Bildschirm wird ein Standard-Werbebanner (Google AdMob) angezeigt.';
+      'Datensatztext und Feldbreiten werden nur auf Ihrem Gerät verarbeitet und nie hochgeladen oder geteilt. Ihre letzten Eingaben und das Ergebnis werden auf diesem Gerät gespeichert und beim nächsten Öffnen der App wiederhergestellt; „Eingabe löschen“ entfernt sie. Die App speichert außerdem die gewählte Sprache und Darstellung auf diesem Gerät. Unten auf dem Bildschirm wird ein Standard-Werbebanner (Google AdMob) angezeigt.';
 
   @override
   String get adPrivacyOptions => 'Datenschutz für Werbung';
@@ -195,4 +195,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen.';
+
+  @override
+  String get copyResultTooltip => 'Ergebnis kopieren';
+
+  @override
+  String get shareResultTooltip => 'Ergebnis teilen';
+
+  @override
+  String get resultCopied => 'Ergebnis kopiert';
+
+  @override
+  String get tryExample => 'Beispiel ausprobieren';
 }

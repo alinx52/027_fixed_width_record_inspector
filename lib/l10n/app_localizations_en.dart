@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Record text is processed on your device only. It is not saved, uploaded or shared, and it is gone when you clear it or close the app. The app saves only your language and appearance choices on this device. A standard banner ad (Google AdMob) appears at the bottom of the screen.';
+      'Record text and field widths are processed on your device only and are never uploaded or shared. Your latest inputs and result are saved on this device and restored the next time you open the app; Clear input removes them. The app also saves your language and appearance choices on this device. A standard banner ad (Google AdMob) appears at the bottom of the screen.';
 
   @override
   String get adPrivacyOptions => 'Ad privacy options';
@@ -190,4 +190,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Privacy options are unavailable. Please try again later.';
+
+  @override
+  String get copyResultTooltip => 'Copy result';
+
+  @override
+  String get shareResultTooltip => 'Share result';
+
+  @override
+  String get resultCopied => 'Result copied';
+
+  @override
+  String get tryExample => 'Try example';
 }

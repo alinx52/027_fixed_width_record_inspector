@@ -185,7 +185,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Il testo dei record viene elaborato solo sul tuo dispositivo. Non viene salvato, caricato né condiviso e scompare quando lo cancelli o chiudi l’app. L’app salva su questo dispositivo solo la lingua e l’aspetto scelti. In fondo allo schermo compare un banner pubblicitario standard (Google AdMob).';
+      'Il testo dei record e le larghezze dei campi vengono elaborati solo sul tuo dispositivo e non vengono mai caricati né condivisi. Gli ultimi input e il risultato vengono salvati su questo dispositivo e ripristinati alla successiva apertura dell’app; Cancella input li rimuove. L’app salva su questo dispositivo anche la lingua e l’aspetto scelti. In fondo allo schermo compare un banner pubblicitario standard (Google AdMob).';
 
   @override
   String get adPrivacyOptions => 'Privacy degli annunci';
@@ -193,4 +193,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Le opzioni sulla privacy non sono disponibili. Riprova più tardi.';
+
+  @override
+  String get copyResultTooltip => 'Copia risultato';
+
+  @override
+  String get shareResultTooltip => 'Condividi risultato';
+
+  @override
+  String get resultCopied => 'Risultato copiato';
+
+  @override
+  String get tryExample => 'Prova l’esempio';
 }

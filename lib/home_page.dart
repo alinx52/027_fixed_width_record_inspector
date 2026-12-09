@@ -7,9 +7,17 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'ad_banner.dart';
 import 'app_config.dart';
+import 'app_haptics.dart';
 import 'app_language_menu.dart';
 import 'design_system.dart';
 import 'l10n/app_localizations.dart';
+import 'session_store.dart';
+import 'task_actions.dart';
+
+/// The HelpPage example: three records (the last one is two characters short)
+/// and a 3,5,4 layout.
+const exampleRecordText = 'ABC12345WXYZ\nDEF67890QRST\nGHI1234XYZ';
+const exampleFieldWidths = '3,5,4';
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -29,30 +37,160 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final _recordController = TextEditingController();
   final _widthsController = TextEditingController();
   _InspectionResult? _result;
   _ValidationError? _error;
 
+  // The inputs that produced the visible result, so a relaunch can rebuild
+  // it even when the fields were edited afterwards.
+  String? _resultRecordText;
+  String? _resultWidthText;
+  Timer? _saveTimer;
+  bool _hasInput = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _recordController.addListener(_onInputChanged);
+    _widthsController.addListener(_onInputChanged);
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_restoreSession());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // The process may be killed once the app leaves the foreground, so a
+    // debounced save must not wait for its timer.
+    if (state != AppLifecycleState.resumed) {
+      _flushPendingSave();
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _flushPendingSave();
     _recordController.dispose();
     _widthsController.dispose();
     super.dispose();
   }
 
-  void _inspect() {
-    final outcome = _inspectInput(
-      recordText: _recordController.text,
-      widthText: _widthsController.text,
+  void _onInputChanged() {
+    final hasInput =
+        _recordController.text.isNotEmpty || _widthsController.text.isNotEmpty;
+    if (hasInput != _hasInput) {
+      setState(() => _hasInput = hasInput);
+    }
+    _saveTimer?.cancel();
+    // Deleting both fields by hand must also reach storage; otherwise the
+    // removed text would come back on the next launch.
+    _saveTimer = Timer(const Duration(milliseconds: 500), _persistInputs);
+  }
+
+  void _persistInputs() {
+    final hasInput =
+        _recordController.text.isNotEmpty || _widthsController.text.isNotEmpty;
+    unawaited(
+      hasInput || _result != null ? _saveSession() : AppSessionStore.clear(),
     );
+  }
+
+  /// Writes a debounced input change right away. The session values are read
+  /// synchronously, so this is safe to call just before the controllers are
+  /// disposed.
+  void _flushPendingSave() {
+    final timer = _saveTimer;
+    if (timer == null || !timer.isActive) {
+      return;
+    }
+    timer.cancel();
+    _persistInputs();
+  }
+
+  Future<void> _restoreSession() async {
+    final saved = await AppSessionStore.load();
+    if (saved == null || !mounted) {
+      return;
+    }
+    // Never overwrite anything the user started typing while loading.
+    if (_recordController.text.isNotEmpty ||
+        _widthsController.text.isNotEmpty ||
+        _result != null) {
+      return;
+    }
+    final record = saved['record'];
+    final widths = saved['widths'];
+    final resultFromInputs = saved['result_from_inputs'] == true;
+    final resultRecord = resultFromInputs ? record : saved['result_record'];
+    final resultWidths = resultFromInputs ? widths : saved['result_widths'];
+    _InspectionResult? restored;
+    if (resultRecord is String && resultWidths is String) {
+      restored = _inspectInput(
+        recordText: resultRecord,
+        widthText: resultWidths,
+      ).result;
+    }
+    setState(() {
+      if (restored != null) {
+        _result = restored;
+        _resultRecordText = resultRecord as String;
+        _resultWidthText = resultWidths as String;
+      }
+    });
+    if (record is String) {
+      _recordController.text = record;
+    }
+    if (widths is String) {
+      _widthsController.text = widths;
+    }
+    _saveTimer?.cancel();
+  }
+
+  Future<void> _saveSession() async {
+    _saveTimer?.cancel();
+    final record = _recordController.text;
+    final widths = _widthsController.text;
+    final resultFromInputs =
+        _result != null &&
+        _resultRecordText == record &&
+        _resultWidthText == widths;
+    await AppSessionStore.save({
+      'record': record,
+      'widths': widths,
+      'result_from_inputs': resultFromInputs,
+      if (_result != null && !resultFromInputs) ...{
+        'result_record': _resultRecordText,
+        'result_widths': _resultWidthText,
+      },
+    });
+  }
+
+  void _inspect() {
+    final recordText = _recordController.text;
+    final widthText = _widthsController.text;
+    final outcome = _inspectInput(recordText: recordText, widthText: widthText);
     setState(() {
       _error = outcome.error;
       if (outcome.result != null) {
         _result = outcome.result;
+        _resultRecordText = recordText;
+        _resultWidthText = widthText;
       }
     });
+    if (outcome.result != null) {
+      AppHaptics.success();
+    } else {
+      AppHaptics.error();
+    }
+    unawaited(_saveSession());
+  }
+
+  void _tryExample() {
+    _recordController.text = exampleRecordText;
+    _widthsController.text = exampleFieldWidths;
+    _inspect();
   }
 
   void _clear() {
@@ -61,7 +199,11 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _error = null;
       _result = null;
+      _resultRecordText = null;
+      _resultWidthText = null;
     });
+    _saveTimer?.cancel();
+    unawaited(AppSessionStore.clear());
   }
 
   String _errorText(AppLocalizations l10n, _ValidationError error) {
@@ -168,6 +310,13 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
+            if (!_hasInput && _result == null) ...[
+              const SizedBox(height: 4),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TryExampleButton(onPressed: _tryExample),
+              ),
+            ],
             if (_error case final error?) ...[
               const SizedBox(height: 8),
               Semantics(
@@ -308,6 +457,7 @@ class _ResultCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                ResultActions(text: _resultSummary(l10n, result)),
               ],
             ),
             const SizedBox(height: 12),
@@ -386,6 +536,31 @@ class _ResultCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The plain-text form of an inspection result for copy and share, using the
+/// same localized lines the result card shows. It deliberately carries only
+/// counts, lengths, and row numbers: first-row field values and overflow are
+/// record text, which must never leave the device through share or copy.
+String _resultSummary(AppLocalizations l10n, _InspectionResult result) {
+  final lines = <String>[
+    l10n.inspectionResult,
+    result.mismatches.isEmpty ? l10n.allRowsMatch : l10n.needsReview,
+    l10n.rows(result.rowCount),
+    l10n.expectedLength(result.expectedLength),
+    l10n.matchingRows(result.matchingRows),
+    for (final mismatch in result.mismatches.take(20))
+      l10n.mismatchRow(
+        mismatch.row,
+        mismatch.actualLength,
+        mismatch.actualLength < result.expectedLength
+            ? l10n.shortBy(result.expectedLength - mismatch.actualLength)
+            : l10n.longBy(mismatch.actualLength - result.expectedLength),
+      ),
+    if (result.mismatches.length > 20)
+      l10n.moreMismatches(result.mismatches.length - 20),
+  ];
+  return lines.join('\n');
 }
 
 enum _ValidationError {

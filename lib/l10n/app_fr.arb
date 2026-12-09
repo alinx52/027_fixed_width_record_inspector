@@ -48,7 +48,11 @@
   "helpLimitsTitle": "Validations et limites",
   "helpLimitsContent": "Saisissez de 1 à 50 largeurs, chacune de 1 à 1000, pour un total d’au plus 10000. Le texte peut compter jusqu’à 1000 lignes et 100000 caractères ; un saut de ligne final est ignoré. La longueur est comptée en caractères, espaces compris. L’app vérifie seulement les positions et les longueurs, pas le sens, le format ni l’encodage des valeurs.",
   "helpDataAndPrivacyTitle": "Données locales et publicités",
-  "helpDataAndPrivacyContent": "Le texte des enregistrements est traité uniquement sur votre appareil. Il n’est ni enregistré, ni envoyé, ni partagé, et disparaît quand vous l’effacez ou fermez l’app. L’app n’enregistre sur cet appareil que la langue et l’apparence choisies. Une bannière publicitaire standard (Google AdMob) s’affiche en bas de l’écran.",
+  "helpDataAndPrivacyContent": "Le texte des enregistrements et les largeurs des champs sont traités uniquement sur votre appareil et ne sont jamais envoyés ni partagés. Vos dernières saisies et le résultat sont enregistrés sur cet appareil et restaurés à la prochaine ouverture de l’app ; Effacer la saisie les supprime. L’app enregistre aussi sur cet appareil la langue et l’apparence choisies. Une bannière publicitaire standard (Google AdMob) s’affiche en bas de l’écran.",
   "adPrivacyOptions": "Confidentialité des publicités",
-  "adPrivacyError": "Les options de confidentialité sont indisponibles. Réessayez plus tard."
+  "adPrivacyError": "Les options de confidentialité sont indisponibles. Réessayez plus tard.",
+  "copyResultTooltip": "Copier le résultat",
+  "shareResultTooltip": "Partager le résultat",
+  "resultCopied": "Résultat copié",
+  "tryExample": "Essayer l’exemple"
 }

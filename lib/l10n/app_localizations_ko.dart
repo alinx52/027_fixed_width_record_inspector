@@ -181,11 +181,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '레코드 텍스트는 기기 안에서만 처리됩니다. 저장, 업로드, 공유되지 않으며 지우거나 앱을 닫으면 사라집니다. 앱은 선택한 언어와 화면 스타일만 이 기기에 저장합니다. 화면 하단에 표준 배너 광고(Google AdMob)가 표시됩니다.';
+      '레코드 텍스트와 필드 너비는 기기 안에서만 처리되며 업로드되거나 공유되지 않습니다. 최근 입력과 결과는 이 기기에 저장되어 다음에 앱을 열 때 복원되며, 입력 지우기를 누르면 삭제됩니다. 앱은 선택한 언어와 화면 스타일도 이 기기에 저장합니다. 화면 하단에 표준 배너 광고(Google AdMob)가 표시됩니다.';
 
   @override
   String get adPrivacyOptions => '광고 개인정보 설정';
 
   @override
   String get adPrivacyError => '개인정보 설정을 열 수 없습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get copyResultTooltip => '결과 복사';
+
+  @override
+  String get shareResultTooltip => '결과 공유';
+
+  @override
+  String get resultCopied => '결과를 복사했습니다';
+
+  @override
+  String get tryExample => '예시로 해 보기';
 }

@@ -186,7 +186,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'रिकॉर्ड टेक्स्ट केवल आपके डिवाइस पर प्रोसेस होता है। इसे न तो सहेजा जाता है, न अपलोड या साझा किया जाता है, और साफ़ करने या ऐप बंद करने पर यह हट जाता है। ऐप इस डिवाइस पर केवल आपकी चुनी हुई भाषा और रूप सहेजता है। स्क्रीन के नीचे एक मानक बैनर विज्ञापन (Google AdMob) दिखता है।';
+      'रिकॉर्ड टेक्स्ट और फ़ील्ड की चौड़ाइयाँ केवल आपके डिवाइस पर प्रोसेस होती हैं और कभी अपलोड या साझा नहीं की जातीं। आपके नवीनतम इनपुट और परिणाम इस डिवाइस पर सहेजे जाते हैं और अगली बार ऐप खोलने पर बहाल हो जाते हैं; इनपुट साफ़ करें उन्हें हटा देता है। ऐप इस डिवाइस पर आपकी चुनी हुई भाषा और रूप भी सहेजता है। स्क्रीन के नीचे एक मानक बैनर विज्ञापन (Google AdMob) दिखता है।';
 
   @override
   String get adPrivacyOptions => 'विज्ञापन निजता विकल्प';
@@ -194,4 +194,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'निजता विकल्प उपलब्ध नहीं हैं। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get copyResultTooltip => 'परिणाम कॉपी करें';
+
+  @override
+  String get shareResultTooltip => 'परिणाम साझा करें';
+
+  @override
+  String get resultCopied => 'परिणाम कॉपी किया गया';
+
+  @override
+  String get tryExample => 'उदाहरण आज़माएँ';
 }

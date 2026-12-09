@@ -183,7 +183,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma e a aparência escolhidos. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
+      'O texto dos registros e as larguras dos campos são processados apenas no seu dispositivo e nunca são enviados nem compartilhados. Suas últimas entradas e o resultado ficam salvos neste dispositivo e são restaurados na próxima vez que você abrir o app; Limpar entrada os remove. O app também salva neste dispositivo o idioma e a aparência escolhidos. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -191,6 +191,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartilhar resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Testar exemplo';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -371,7 +383,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'O texto dos registros é processado apenas no seu dispositivo. Ele não é salvo, enviado nem compartilhado e some quando você o limpa ou fecha o app. O app salva neste dispositivo apenas o idioma e a aparência escolhidos. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
+      'O texto dos registros e as larguras dos campos são processados apenas no seu dispositivo e nunca são enviados nem compartilhados. Suas últimas entradas e o resultado ficam salvos neste dispositivo e são restaurados na próxima vez que você abrir o app; Limpar entrada os remove. O app também salva neste dispositivo o idioma e a aparência escolhidos. Um banner de anúncio padrão (Google AdMob) aparece na parte inferior da tela.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -379,4 +391,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get adPrivacyError =>
       'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartilhar resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Testar exemplo';
 }

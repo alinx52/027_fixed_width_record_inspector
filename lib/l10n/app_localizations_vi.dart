@@ -185,7 +185,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Văn bản bản ghi chỉ được xử lý trên thiết bị của bạn. Văn bản không được lưu, tải lên hay chia sẻ và sẽ mất khi bạn xóa hoặc đóng ứng dụng. Ứng dụng chỉ lưu ngôn ngữ và giao diện bạn chọn trên thiết bị này. Một biểu ngữ quảng cáo tiêu chuẩn (Google AdMob) hiển thị ở cuối màn hình.';
+      'Văn bản bản ghi và độ rộng trường chỉ được xử lý trên thiết bị của bạn và không bao giờ được tải lên hay chia sẻ. Dữ liệu nhập và kết quả gần nhất được lưu trên thiết bị này và được khôi phục khi bạn mở lại ứng dụng; Xóa dữ liệu nhập sẽ xóa chúng. Ứng dụng cũng lưu ngôn ngữ và giao diện bạn chọn trên thiết bị này. Một biểu ngữ quảng cáo tiêu chuẩn (Google AdMob) hiển thị ở cuối màn hình.';
 
   @override
   String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';
@@ -193,4 +193,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau.';
+
+  @override
+  String get copyResultTooltip => 'Sao chép kết quả';
+
+  @override
+  String get shareResultTooltip => 'Chia sẻ kết quả';
+
+  @override
+  String get resultCopied => 'Đã sao chép kết quả';
+
+  @override
+  String get tryExample => 'Dùng thử ví dụ';
 }

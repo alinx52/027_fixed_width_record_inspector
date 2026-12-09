@@ -187,7 +187,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Recordtekst wordt alleen op uw apparaat verwerkt. Hij wordt niet opgeslagen, geüpload of gedeeld en verdwijnt wanneer u hem wist of de app sluit. De app bewaart op dit apparaat alleen de gekozen taal en weergave. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).';
+      'Recordtekst en veldbreedtes worden alleen op uw apparaat verwerkt en nooit geüpload of gedeeld. Uw laatste invoer en het resultaat worden op dit apparaat bewaard en hersteld wanneer u de app opnieuw opent; Invoer wissen verwijdert ze. De app bewaart op dit apparaat ook de gekozen taal en weergave. Onderaan het scherm staat een standaard advertentiebanner (Google AdMob).';
 
   @override
   String get adPrivacyOptions => 'Privacyopties voor advertenties';
@@ -195,4 +195,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'De privacyopties zijn niet beschikbaar. Probeer het later opnieuw.';
+
+  @override
+  String get copyResultTooltip => 'Resultaat kopiëren';
+
+  @override
+  String get shareResultTooltip => 'Resultaat delen';
+
+  @override
+  String get resultCopied => 'Resultaat gekopieerd';
+
+  @override
+  String get tryExample => 'Voorbeeld proberen';
 }

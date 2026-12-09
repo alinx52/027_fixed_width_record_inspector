@@ -424,7 +424,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'Record text is processed on your device only. It is not saved, uploaded or shared, and it is gone when you clear it or close the app. The app saves only your language and appearance choices on this device. A standard banner ad (Google AdMob) appears at the bottom of the screen.'**
+  /// **'Record text and field widths are processed on your device only and are never uploaded or shared. Your latest inputs and result are saved on this device and restored the next time you open the app; Clear input removes them. The app also saves your language and appearance choices on this device. A standard banner ad (Google AdMob) appears at the bottom of the screen.'**
   String get helpDataAndPrivacyContent;
 
   /// No description provided for @adPrivacyOptions.
@@ -438,6 +438,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy options are unavailable. Please try again later.'**
   String get adPrivacyError;
+
+  /// No description provided for @copyResultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy result'**
+  String get copyResultTooltip;
+
+  /// No description provided for @shareResultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share result'**
+  String get shareResultTooltip;
+
+  /// No description provided for @resultCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Result copied'**
+  String get resultCopied;
+
+  /// No description provided for @tryExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try example'**
+  String get tryExample;
 }
 
 class _AppLocalizationsDelegate

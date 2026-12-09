@@ -48,7 +48,11 @@
   "helpLimitsTitle": "Xác thực & Giới hạn",
   "helpLimitsContent": "Nhập từ 1 đến 50 độ rộng, mỗi độ rộng từ 1 đến 1000, tổng không quá 10000. Văn bản bản ghi có thể có tối đa 1000 hàng và 100000 ký tự; dấu xuống dòng cuối cùng được bỏ qua. Độ dài được tính theo ký tự, kể cả dấu cách. Ứng dụng chỉ kiểm tra vị trí và độ dài, không kiểm tra ý nghĩa, định dạng hay mã hóa của giá trị.",
   "helpDataAndPrivacyTitle": "Dữ liệu cục bộ & Quảng cáo",
-  "helpDataAndPrivacyContent": "Văn bản bản ghi chỉ được xử lý trên thiết bị của bạn. Văn bản không được lưu, tải lên hay chia sẻ và sẽ mất khi bạn xóa hoặc đóng ứng dụng. Ứng dụng chỉ lưu ngôn ngữ và giao diện bạn chọn trên thiết bị này. Một biểu ngữ quảng cáo tiêu chuẩn (Google AdMob) hiển thị ở cuối màn hình.",
+  "helpDataAndPrivacyContent": "Văn bản bản ghi và độ rộng trường chỉ được xử lý trên thiết bị của bạn và không bao giờ được tải lên hay chia sẻ. Dữ liệu nhập và kết quả gần nhất được lưu trên thiết bị này và được khôi phục khi bạn mở lại ứng dụng; Xóa dữ liệu nhập sẽ xóa chúng. Ứng dụng cũng lưu ngôn ngữ và giao diện bạn chọn trên thiết bị này. Một biểu ngữ quảng cáo tiêu chuẩn (Google AdMob) hiển thị ở cuối màn hình.",
   "adPrivacyOptions": "Tùy chọn quyền riêng tư quảng cáo",
-  "adPrivacyError": "Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau."
+  "adPrivacyError": "Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau.",
+  "copyResultTooltip": "Sao chép kết quả",
+  "shareResultTooltip": "Chia sẻ kết quả",
+  "resultCopied": "Đã sao chép kết quả",
+  "tryExample": "Dùng thử ví dụ"
 }

@@ -186,7 +186,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Le texte des enregistrements est traité uniquement sur votre appareil. Il n’est ni enregistré, ni envoyé, ni partagé, et disparaît quand vous l’effacez ou fermez l’app. L’app n’enregistre sur cet appareil que la langue et l’apparence choisies. Une bannière publicitaire standard (Google AdMob) s’affiche en bas de l’écran.';
+      'Le texte des enregistrements et les largeurs des champs sont traités uniquement sur votre appareil et ne sont jamais envoyés ni partagés. Vos dernières saisies et le résultat sont enregistrés sur cet appareil et restaurés à la prochaine ouverture de l’app ; Effacer la saisie les supprime. L’app enregistre aussi sur cet appareil la langue et l’apparence choisies. Une bannière publicitaire standard (Google AdMob) s’affiche en bas de l’écran.';
 
   @override
   String get adPrivacyOptions => 'Confidentialité des publicités';
@@ -194,4 +194,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Les options de confidentialité sont indisponibles. Réessayez plus tard.';
+
+  @override
+  String get copyResultTooltip => 'Copier le résultat';
+
+  @override
+  String get shareResultTooltip => 'Partager le résultat';
+
+  @override
+  String get resultCopied => 'Résultat copié';
+
+  @override
+  String get tryExample => 'Essayer l’exemple';
 }

@@ -182,7 +182,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'El texto de registros se procesa solo en tu dispositivo. No se guarda, no se sube ni se comparte, y desaparece al borrarlo o cerrar la app. La app solo guarda en este dispositivo el idioma y la apariencia que elijas. En la parte inferior de la pantalla aparece un banner publicitario estándar (Google AdMob).';
+      'El texto de registros y los anchos de campo se procesan solo en tu dispositivo y nunca se suben ni se comparten. Tus últimas entradas y el resultado se guardan en este dispositivo y se restauran la próxima vez que abras la app; Borrar entrada los elimina. La app también guarda en este dispositivo el idioma y la apariencia que elijas. En la parte inferior de la pantalla aparece un banner publicitario estándar (Google AdMob).';
 
   @override
   String get adPrivacyOptions => 'Opciones de privacidad publicitaria';
@@ -190,4 +190,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Las opciones de privacidad no están disponibles. Inténtalo más tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartir resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Probar ejemplo';
 }

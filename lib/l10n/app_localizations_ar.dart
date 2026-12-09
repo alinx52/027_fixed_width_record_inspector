@@ -182,7 +182,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'تتم معالجة نص السجلات على جهازك فقط. لا يُحفظ ولا يُرفع ولا يُشارك، ويختفي عند مسحه أو إغلاق التطبيق. لا يحفظ التطبيق على هذا الجهاز سوى اللغة والمظهر اللذين تختارهما. يظهر إعلان بانر قياسي (Google AdMob) أسفل الشاشة.';
+      'تتم معالجة نص السجلات وعروض الحقول على جهازك فقط، ولا تُرفع ولا تُشارك أبدًا. تُحفظ آخر مدخلاتك والنتيجة على هذا الجهاز وتُستعاد عند فتح التطبيق في المرة التالية، ويؤدي مسح الإدخال إلى حذفها. يحفظ التطبيق أيضًا على هذا الجهاز اللغة والمظهر اللذين تختارهما. يظهر إعلان بانر قياسي (Google AdMob) أسفل الشاشة.';
 
   @override
   String get adPrivacyOptions => 'خيارات خصوصية الإعلانات';
@@ -190,4 +190,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'خيارات الخصوصية غير متاحة. يُرجى المحاولة لاحقًا.';
+
+  @override
+  String get copyResultTooltip => 'نسخ النتيجة';
+
+  @override
+  String get shareResultTooltip => 'مشاركة النتيجة';
+
+  @override
+  String get resultCopied => 'تم نسخ النتيجة';
+
+  @override
+  String get tryExample => 'جرّب مثالًا';
 }
